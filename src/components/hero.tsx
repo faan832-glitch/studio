@@ -9,14 +9,6 @@ import { MoveRight } from "lucide-react";
 const heroImage = PlaceHolderImages.find((img) => img.id === "hero-truck");
 
 export function Hero() {
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const sectionId = href.substring(1);
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <section className="relative w-full h-[80vh] min-h-[500px] max-h-[720px] flex items-center justify-center text-center text-white">
@@ -45,13 +37,13 @@ export function Hero() {
               className="bg-accent hover:bg-accent/90 text-accent-foreground"
               asChild
             >
-              <Link href="#cotizar" onClick={(e) => handleScroll(e, '#cotizar')}>
+              <Link href="/cotizar">
                 Solicitar envío
                 <MoveRight className="ml-2" />
               </Link>
             </Button>
             <Button size="lg" variant="secondary" asChild>
-              <Link href="#seguimiento" onClick={(e) => handleScroll(e, '#seguimiento')}>
+              <Link href="/#seguimiento">
                 Seguimiento del paquete
               </Link>
             </Button>

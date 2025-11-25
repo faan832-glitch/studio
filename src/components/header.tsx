@@ -5,26 +5,34 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Rocket } from "lucide-react";
 import React from "react";
+import { usePathname } from 'next/navigation';
 
 const navLinks = [
-  { name: "Inicio", href: "#inicio" },
-  { name: "Servicios", href: "#servicios" },
-  { name: "Rutas", href: "#rutas" },
-  { name: "Seguimiento", href: "#seguimiento" },
-  { name: "Flota", href: "#flota" },
-  { name: "Empresa", href: "#empresa" },
-  { name: "Contacto", href: "#contacto" },
+  { name: "Inicio", href: "/" },
+  { name: "Servicios", href: "/servicios" },
+  { name: "Rutas", href: "/rutas" },
+  { name: "Flota", href: "/flota" },
+  { name: "Nosotros", href: "/nosotros" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contacto", href: "/contacto" },
   { name: "Optimizar Ruta", href: "/optimize-route" },
 ];
 
 export function Header() {
+  const pathname = usePathname();
+
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
-    if (href.startsWith("#")) {
+    if (href.startsWith("/#")) {
       e.preventDefault();
-      const sectionId = href.substring(1);
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth" });
+      const sectionId = href.substring(2);
+      
+      if (pathname === '/') {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+        }
+      } else {
+        window.location.href = `/#${sectionId}`;
       }
     }
   };
@@ -32,7 +40,7 @@ export function Header() {
   return (
     <header id="inicio" className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-7xl items-center justify-between">
-        <Link href="#" className="flex items-center gap-2" onClick={(e) => handleScroll(e, "#inicio")}>
+        <Link href="/" className="flex items-center gap-2">
           <Rocket className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg">SwiftShip Logistics</span>
         </Link>
@@ -55,7 +63,7 @@ export function Header() {
             className="hidden sm:flex bg-accent hover:bg-accent/90 text-accent-foreground"
             asChild
           >
-            <Link href="#cotizar">Cotizar envío</Link>
+            <Link href="/cotizar">Cotizar envío</Link>
           </Button>
           <Sheet>
             <SheetTrigger asChild>
@@ -66,7 +74,7 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right">
               <nav className="grid gap-6 text-lg font-medium mt-8">
-                <Link href="#" className="flex items-center gap-2 text-lg font-semibold">
+                <Link href="/" className="flex items-center gap-2 text-lg font-semibold">
                   <Rocket className="h-6 w-6 text-primary" />
                   <span>SwiftShip Logistics</span>
                 </Link>
@@ -81,7 +89,7 @@ export function Header() {
                   </Link>
                 ))}
                 <Button className="bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
-                  <Link href="#cotizar">Cotizar envío</Link>
+                  <Link href="/cotizar">Cotizar envío</Link>
                 </Button>
               </nav>
             </SheetContent>
