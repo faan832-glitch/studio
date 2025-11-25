@@ -23,9 +23,9 @@ export default function Home() {
         <Fleet />
         <RoutesCoverage />
         <Benefits />
+        <Blog />
         <Testimonials />
         <ForBusiness />
-        <Blog />
         <QuoteForm />
         <Contact />
       </main>
