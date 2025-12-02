@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'SwiftShip Logistics',
+  title: 'transankouri',
   description: 'Transporte rápido, seguro y confiable. Soluciones de logística para empresas y particulares en todo el país.',
 };
 
