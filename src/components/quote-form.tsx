@@ -21,6 +21,7 @@ import { useToast } from "@/hooks/use-toast";
 import { QuoteFormValues, QuoteSchema } from "@/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm as useFormspree } from "@formspree/react";
+import React from "react";
 
 export function QuoteForm() {
   const { toast } = useToast();
@@ -40,13 +41,17 @@ export function QuoteForm() {
 
   const [state, handleSubmit] = useFormspree("xnnevbeg");
 
-  if (state.succeeded) {
-    toast({
-      title: "Solicitud de presupuesto enviada",
-      description: "Gracias por tu interés. Nos pondremos en contacto contigo pronto.",
-    });
-    form.reset();
-  }
+  React.useEffect(() => {
+    if (state.succeeded) {
+      toast({
+        title: "Solicitud de presupuesto enviada",
+        description: "Gracias por tu interés. Nos pondremos en contacto contigo pronto.",
+      });
+      form.reset();
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.succeeded]);
+
 
   return (
     <section id="cotizar" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
