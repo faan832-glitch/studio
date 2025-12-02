@@ -1,6 +1,5 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +19,8 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { useToast } from "@/hooks/use-toast";
 import { QuoteFormValues, QuoteSchema } from "@/lib/types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm as useFormspree } from "@formspree/react";
 
 export function QuoteForm() {
   const { toast } = useToast();
@@ -37,12 +38,13 @@ export function QuoteForm() {
     },
   });
 
-  function onSubmit(data: QuoteFormValues) {
+  const [state, handleSubmit] = useFormspree("xnnevbeg");
+
+  if (state.succeeded) {
     toast({
       title: "Solicitud de presupuesto enviada",
       description: "Gracias por tu interés. Nos pondremos en contacto contigo pronto.",
     });
-    console.log(data);
     form.reset();
   }
 
@@ -58,7 +60,7 @@ export function QuoteForm() {
           </div>
           <div className="bg-background p-8 rounded-lg shadow-lg">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <form onSubmit={handleSubmit} className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   <FormField
                     control={form.control}
@@ -209,7 +211,7 @@ export function QuoteForm() {
                   />
                 </div>
                 <div className="text-center">
-                    <Button type="submit" size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">Solicitar presupuesto</Button>
+                    <Button type="submit" size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={state.submitting}>Solicitar presupuesto</Button>
                 </div>
               </form>
             </Form>
