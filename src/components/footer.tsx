@@ -70,6 +70,7 @@ export function Footer() {
         </div>
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} transankouri. Todos los derechos reservados.</p>
+          <p>ver. 1.0, data 2 de desembre 2025</p>
         </div>
       </div>
     </footer>
