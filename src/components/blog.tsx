@@ -6,14 +6,17 @@ import { ArrowRight } from "lucide-react";
 
 const blogPosts = [
   {
+    id: "1",
     title: "Cómo preparar tu mercancía para un transporte seguro",
     imageId: "blog-1",
   },
   {
+    id: "2",
     title: "Las ventajas del rastreo GPS para tu tranquilidad",
     imageId: "blog-2",
   },
   {
+    id: "3",
     title: "Claves y recomendaciones para envíos internacionales exitosos",
     imageId: "blog-3",
   },
@@ -54,7 +57,7 @@ export function Blog() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <Link href="#" className="font-semibold text-primary inline-flex items-center">
+                  <Link href={`/blog/${post.id}`} className="font-semibold text-primary inline-flex items-center">
                     Leer más <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </CardContent>
