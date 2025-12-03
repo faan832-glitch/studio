@@ -78,7 +78,7 @@ export function Services() {
                 </CardHeader>
                 <CardContent>
                   <Button variant="outline" asChild>
-                    <Link href="#">Más info</Link>
+                    <Link href="/servicios">Más info</Link>
                   </Button>
                 </CardContent>
               </Card>
