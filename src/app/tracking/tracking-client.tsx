@@ -57,7 +57,7 @@ export function TrackingClient() {
 
     try {
       const response = await fetch(
-        `https://sheetdb.io/api/v1/xk002docavd5n/search?tracking_code=${trackingCode}`
+        `https://sheetdb.io/api/v1/2dwmi1gmhaqgx/search?tracking_code=${trackingCode}`
       );
       if (!response.ok) {
         throw new Error("Error en la connexió amb el servidor.");
