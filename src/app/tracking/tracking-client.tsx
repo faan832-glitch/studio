@@ -12,7 +12,7 @@ type ShipmentData = {
   id: string;
   tracking_code: string;
   origen: string;
-  desti: string;
+  destí: string;
   estat: "En magatzem" | "En trànsit" | "Lliurat";
   ubicacio_actual: string;
   eta: string;
@@ -177,7 +177,7 @@ export function TrackingClient() {
                 </div>
                 <div>
                     <p className="font-semibold text-base">Destí</p>
-                    <p className="text-muted-foreground">{shipment.desti}</p>
+                    <p className="text-muted-foreground">{shipment.destí}</p>
                 </div>
                 <div>
                     <p className="font-semibold text-base">Data prevista (ETA)</p>
