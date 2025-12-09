@@ -148,11 +148,20 @@ export function TrackingClient() {
             <div className="space-y-4">
               <div className="font-medium">Estat de l'enviament</div>
               <div className="relative">
-                 <Progress value={statusConfig[shipment.estat]?.value} className={`h-3 ${statusConfig[shipment.estat]?.color}`} />
+                 <Progress value={statusConfig[shipment.estat]?.value || 0} className={`h-3 ${statusConfig[shipment.estat]?.color}`} />
                  <div className="flex justify-between text-xs text-muted-foreground mt-2">
-                    <span>En magatzem</span>
-                    <span>En trànsit</span>
-                    <span>Lliurat</span>
+                   <div className={`flex items-center gap-1 ${shipment.estat === 'En magatzem' ? 'font-bold' : ''}`}>
+                      <Warehouse className="h-4 w-4" />
+                      <span>En magatzem</span>
+                    </div>
+                    <div className={`flex items-center gap-1 ${shipment.estat === 'En trànsit' ? 'font-bold' : ''}`}>
+                      <Truck className="h-4 w-4" />
+                      <span>En trànsit</span>
+                    </div>
+                    <div className={`flex items-center gap-1 ${shipment.estat === 'Lliurat' ? 'font-bold' : ''}`}>
+                      <CheckCircle className="h-4 w-4" />
+                      <span>Lliurat</span>
+                    </div>
                  </div>
               </div>
               <div className="flex items-center gap-2 font-semibold text-lg">
