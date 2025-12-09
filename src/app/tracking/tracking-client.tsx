@@ -148,7 +148,7 @@ export function TrackingClient() {
             <div className="space-y-4">
               <div className="font-medium">Estat de l'enviament</div>
               <div className="relative">
-                 <Progress value={statusConfig[shipment.estat].value} className={`h-3 ${statusConfig[shipment.estat].color}`} />
+                 <Progress value={statusConfig[shipment.estat]?.value} className={`h-3 ${statusConfig[shipment.estat]?.color}`} />
                  <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     <span>En magatzem</span>
                     <span>En trànsit</span>
@@ -156,8 +156,8 @@ export function TrackingClient() {
                  </div>
               </div>
               <div className="flex items-center gap-2 font-semibold text-lg">
-                {statusConfig[shipment.estat].icon}
-                <span>{statusConfig[shipment.estat].label}</span>
+                {statusConfig[shipment.estat]?.icon}
+                <span>{statusConfig[shipment.estat]?.label}</span>
               </div>
             </div>
             
