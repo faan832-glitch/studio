@@ -166,7 +166,7 @@ export function TrackingClient() {
               </div>
               <div className="flex items-center gap-2 font-semibold text-lg">
                 {statusConfig[shipment.estat]?.icon}
-                <span>{statusConfig[shipment.estat]?.label}</span>
+                <span>{shipment.estat}</span>
               </div>
             </div>
             
