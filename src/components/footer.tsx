@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Rocket, Linkedin, Twitter, Facebook } from "lucide-react";
+import { Linkedin, Twitter, Facebook } from "lucide-react";
+import { Logo } from "./icons";
 
 const quickLinks = [
   { name: "Servicios", href: "/servicios" },
@@ -22,7 +23,7 @@ export function Footer() {
         <div className="grid gap-8 grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-1 space-y-4">
             <Link href="/" className="flex items-center gap-2">
-              <Rocket className="h-6 w-6 text-primary" />
+              <Logo />
               <span className="font-bold text-lg">transankouri</span>
             </Link>
             <p className="text-sm text-muted-foreground">
