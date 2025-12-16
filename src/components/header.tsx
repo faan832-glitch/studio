@@ -60,12 +60,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <Button
-            className="hidden sm:flex bg-accent hover:bg-accent/90 text-accent-foreground"
-            asChild
-          >
-            <Link href="/cotizar">Cotizar envío</Link>
-          </Button>
+           <Button variant="outline" asChild className="hidden sm:flex">
+             <Link href="/login">Àrea Clients</Link>
+           </Button>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden">
@@ -89,7 +86,7 @@ export function Header() {
                     {link.name}
                   </Link>
                 ))}
-                 <Link href="/login" className="transition-colors hover:text-primary">Login</Link>
+                 <Link href="/login" className="transition-colors hover:text-primary">Àrea Clients</Link>
                 <Button className="bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
                   <Link href="/cotizar">Cotizar envío</Link>
                 </Button>

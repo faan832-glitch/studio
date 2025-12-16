@@ -60,14 +60,14 @@ export function UserProfile() {
             {userName ? userName.charAt(0).toUpperCase() : <User />}
           </AvatarFallback>
         </Avatar>
-        <CardTitle className="text-3xl">{userName}</CardTitle>
+        <CardTitle className="text-3xl">Benvingut, {userName}</CardTitle>
         <CardDescription className="flex items-center gap-2 text-lg">
             <Building className="h-5 w-5 text-muted-foreground" />
             <span>{userCompany}</span>
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6 text-center">
-        <p className="text-muted-foreground">Benvingut al teu panell de control privat.</p>
+        <p className="text-muted-foreground">Estàs a la teva zona privada.</p>
         <Button onClick={handleLogout} variant="outline" className="w-full max-w-xs mx-auto">
           <LogOut className="mr-2 h-4 w-4" />
           Tancar Sessió
