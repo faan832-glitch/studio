@@ -31,7 +31,7 @@ export function LoginForm() {
 
     try {
       const response = await fetch(
-        `https://sheetdb.io/api/v1/fhhygs9kd6fhi/search?sheet=usuaris&usuari=${username}&password=${password}`
+        `https://sheetdb.io/api/v1/fhhygs9kd6fhi/search?sheet=usuaris&nom_usuari=${username}&contrasenya=${password}`
       );
       if (!response.ok) {
         throw new Error("Error en la connexió amb el servidor.");
