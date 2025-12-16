@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { AlertCircle, Loader, LogIn } from "lucide-react";
 
 type UserData = {
-  nom_usuari: string;
+  nom: string;
   empresa: string;
 };
 
@@ -30,9 +30,8 @@ export function LoginForm() {
     setError(null);
 
     try {
-      // Corrected API URL parameters from 'usuari' to 'nom_usuari'
       const response = await fetch(
-        `https://sheetdb.io/api/v1/fhhygs9kd6fhi/search?sheet=usuaris&nom_usuari=${username}&contrasenya=${password}`
+        `https://sheetdb.io/api/v1/fhhygs9kd6fhi/search?sheet=usuaris&usuari=${username}&password=${password}`
       );
       if (!response.ok) {
         throw new Error("Error en la connexió amb el servidor.");
@@ -41,7 +40,7 @@ export function LoginForm() {
 
       if (data.length > 0) {
         const user = data[0];
-        localStorage.setItem("userName", user.nom_usuari);
+        localStorage.setItem("userName", user.nom);
         localStorage.setItem("userCompany", user.empresa);
         router.push("/dashboard");
       } else {
