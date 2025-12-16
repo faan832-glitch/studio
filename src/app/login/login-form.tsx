@@ -30,8 +30,9 @@ export function LoginForm() {
     setError(null);
 
     try {
+      // Corrected API URL parameters from 'usuari' to 'nom_usuari'
       const response = await fetch(
-        `https://sheetdb.io/api/v1/fhhygs9kd6fhi/search?sheet=usuaris&usuari=${username}&contrasenya=${password}`
+        `https://sheetdb.io/api/v1/fhhygs9kd6fhi/search?sheet=usuaris&nom_usuari=${username}&contrasenya=${password}`
       );
       if (!response.ok) {
         throw new Error("Error en la connexió amb el servidor.");
