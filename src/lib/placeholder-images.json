@@ -3,8 +3,8 @@
     {
       "id": "hero-truck",
       "description": "A semi-truck on a road at sunset",
-      "imageUrl": "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY0MDI0NDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "abstract background"
+      "imageUrl": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0cnVjayUyMG9uJTIwaGlnaHdheXxlbnwwfHx8fDE3NjQwODU2ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "truck highway"
     },
     {
       "id": "service-national",
