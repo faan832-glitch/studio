@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-truck",
-      "description": "Colorful light trails from trucks on a highway at night",
-      "imageUrl": "https://images.unsplash.com/photo-1509024823374-bbca3444f653?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwdHJhaWxzJTIwdHJ1Y2t8ZW58MHx8fHwxNzY0NTI0NTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "light trails"
+      "description": "A semi-truck on a road at sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY0MDI0NDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract background"
     },
     {
       "id": "service-national",
