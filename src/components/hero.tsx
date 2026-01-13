@@ -42,7 +42,6 @@ export function Hero() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Button
               size="lg"
-              className="bg-accent hover:bg-accent/90 text-accent-foreground"
               asChild
             >
               <Link href="/cotizar">
