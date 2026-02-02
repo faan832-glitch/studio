@@ -6,32 +6,34 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Building, LogOut, User, LayoutDashboard, Package, Clock, ShieldCheck } from "lucide-react";
+import { Building, LogOut, User, LayoutDashboard, Package, Clock, ShieldCheck, UserCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function UserProfile() {
   const [nom, setNom] = useState<string | null>(null);
+  const [usuari, setUsuari] = useState<string | null>(null);
   const [empresa, setEmpresa] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
-    // Protecció: Comprovar si hi ha usuari guardat
+    // Lògica de protecció i recuperació de dades
     const savedNom = localStorage.getItem("nom");
+    const savedUsuari = localStorage.getItem("usuari");
     const savedEmpresa = localStorage.getItem("empresa");
 
-    if (savedNom) {
+    if (savedUsuari) {
       setNom(savedNom);
+      setUsuari(savedUsuari);
       setEmpresa(savedEmpresa || "Empresa no especificada");
       setIsLoading(false);
     } else {
-      // Si NO hi ha usuari, fes fora cap al login immediatament
+      // Redirecció si no hi ha sessió
       router.push("/login");
     }
   }, [router]);
 
   const handleLogout = () => {
-    // Esborrar localStorage i tornar al login
     localStorage.clear();
     router.push("/login");
   };
@@ -59,7 +61,7 @@ export function UserProfile() {
         <div className="bg-primary h-32 w-full relative">
           <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 sm:left-12 sm:translate-x-0">
             <Avatar className="h-32 w-32 border-4 border-white shadow-xl">
-              <AvatarImage src={`https://avatar.vercel.sh/${nom}.png`} alt={nom || "User"} />
+              <AvatarImage src={`https://avatar.vercel.sh/${usuari}.png`} alt={usuari || "User"} />
               <AvatarFallback className="bg-slate-200">
                 <User className="h-12 w-12 text-slate-400" />
               </AvatarFallback>
@@ -71,15 +73,21 @@ export function UserProfile() {
           <div className="space-y-1">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-2">
               <ShieldCheck className="h-5 w-5 text-emerald-600" />
-              <span className="text-xs font-black uppercase tracking-widest text-emerald-600">Sessió Segura</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-600">Sessió Activa</span>
             </div>
-            <CardTitle className="text-3xl font-black tracking-tight text-primary">
-              Benvingut a la teva zona privada, <span className="text-blue-600">{nom}</span>
+            <CardTitle className="text-4xl font-black tracking-tight text-primary">
+              Benvingut, <span className="text-blue-600">{usuari}</span>
             </CardTitle>
-            <CardDescription className="flex items-center justify-center sm:justify-start gap-2 text-xl font-bold text-slate-500">
-              <Building className="h-5 w-5" />
-              <span>{empresa}</span>
-            </CardDescription>
+            <div className="flex flex-col gap-1 mt-2">
+              <CardDescription className="flex items-center justify-center sm:justify-start gap-2 text-lg font-bold text-slate-600">
+                <UserCircle className="h-5 w-5" />
+                <span>Nom complet: {nom}</span>
+              </CardDescription>
+              <CardDescription className="flex items-center justify-center sm:justify-start gap-2 text-md font-medium text-slate-500">
+                <Building className="h-4 w-4" />
+                <span>{empresa}</span>
+              </CardDescription>
+            </div>
           </div>
           <Button onClick={handleLogout} variant="destructive" className="font-black px-8 h-12 shadow-lg transition-all hover:scale-105">
             <LogOut className="mr-2 h-5 w-5" />
@@ -117,7 +125,7 @@ export function UserProfile() {
             <div className="text-center md:text-left space-y-2">
               <h3 className="text-2xl font-black text-primary">Àrea de Gestió Integral</h3>
               <p className="text-muted-foreground font-medium max-w-md">
-                Aquest és el teu panell privat. Des d'aquí pots accedir a tota la informació logística exclusiva de la teva empresa.
+                Des d'aquí pots accedir a tota la informació logística exclusiva de la teva empresa de forma segura.
               </p>
             </div>
           </div>
