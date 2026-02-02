@@ -3,8 +3,8 @@
     {
       "id": "hero-truck",
       "description": "A semi-trailer truck on a highway at dusk",
-      "imageUrl": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cnVjayUyMGhpZ2h3YXl8ZW58MHx8fHwxNzE5NTk0MjQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "truck highway"
+      "imageUrl": "https://images.unsplash.com/photo-1579586337278-35d180611835?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0cnVjayUyMHJvYWR8ZW58MHx8fHwxNzE5NTk0MjQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "truck road"
     },
     {
       "id": "service-national",
@@ -27,7 +27,7 @@
     {
       "id": "service-express",
       "description": "A delivery van moving quickly through a city",
-      "imageUrl": "https://images.unsplash.com/photo-1543860586-b06c9b92f7ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXN0JTIwdmFufGVufDB8fHx8MTc2NDA4NDk3OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1543860586-b06c9b92f7ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXN0JTIwdmFufGVufDB8fHx8MTc2NDA4NDk3OXww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "fast van"
     },
     {
@@ -45,19 +45,19 @@
     {
       "id": "fleet-vans",
       "description": "A fleet of white delivery vans",
-      "imageUrl": "https://images.unsplash.com/photo-1758707845038-1f28b342b487?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkZWxpdmVyeSUyMHZhbnN8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758707845038-1f28b342b487?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkZWxpdmVyeSUyMHZhbnN8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "delivery vans"
     },
     {
       "id": "fleet-refrigerated",
       "description": "A refrigerated truck for temperature-sensitive goods",
-      "imageUrl": "https://images.unsplash.com/photo-1759504994685-29996a2c513a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZWZyaWdlcmF0ZWQlMjB0cnVja3xlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1759504994685-29996a2c513a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZWZyaWdlcmF0ZWQlMjB0cnVja3xlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "refrigerated truck"
     },
     {
       "id": "fleet-special",
       "description": "A special vehicle for unique cargo",
-      "imageUrl": "https://images.unsplash.com/photo-1761070792716-0c3a6e09a442?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGVjaWFsJTIwdmVoaWNsZXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1761070792716-0c3a6e09a442?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGVjaWFsJTIwdmVoaWNsZXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "special vehicle"
     },
     {
@@ -81,7 +81,7 @@
     {
       "id": "testimonial-3",
       "description": "Avatar for a customer testimonial",
-      "imageUrl": "https://images.unsplash.com/photo-1562788869-4ed32648eb72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzY0MDIyMzkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1562788869-4ed32648eb72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzY0MDIyMzkwfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "man professional"
     },
     {
