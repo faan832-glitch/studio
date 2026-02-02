@@ -69,15 +69,15 @@ export function TrackingClient() {
 
       if (data && data.length > 0) {
         const raw = data[0];
-        // Normalització de claus per si varien majúscules/minúscules al Google Sheet
+        // Normalització robusta de claus per acceptar diferents noms de columnes
         const normalized: ShipmentData = {
-          id: raw.id || raw.ID || "N/A",
+          id: raw.id || raw.ID || raw.Id || "N/A",
           tracking_code: raw.tracking_code || raw.Tracking_code || trackingCode,
-          origen: raw.origen || raw.Origen || "No especificat",
-          destí: raw.destí || raw.Destí || raw.desti || raw.Desti || "No especificat",
-          estat: raw.estat || raw.Estat || "En magatzem",
-          ubicacio: raw.ubicacio || raw.Ubicacio || "Pendent d'actualitzar",
-          eta: raw.eta || raw.ETA || "Pendent",
+          origen: raw.origen || raw.Origen || raw.origin || raw.Origin || "No especificat",
+          destí: raw.destí || raw.Destí || raw.desti || raw.Desti || raw.destination || raw.Destination || "No especificat",
+          estat: raw.estat || raw.Estat || raw.status || raw.Status || "En magatzem",
+          ubicacio: raw.ubicacio || raw.Ubicacio || raw.location || raw.Location || raw.ubicación || raw.Ubicación || "Pendent d'actualitzar",
+          eta: raw.eta || raw.ETA || raw.Eta || "Pendent",
         };
         setShipment(normalized);
       } else {
@@ -208,8 +208,18 @@ export function TrackingClient() {
                         <MapPin className="h-6 w-6" />
                     </div>
                     <div>
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Trajecte</p>
-                        <p className="font-bold text-lg text-primary">{shipment.origen} <span className="text-muted-foreground font-normal">→</span> {shipment.destí}</p>
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Origen</p>
+                        <p className="font-bold text-lg text-primary">{shipment.origen}</p>
+                    </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                    <div className="p-3 bg-primary/5 rounded-lg text-primary">
+                        <MapPin className="h-6 w-6" />
+                    </div>
+                    <div>
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Destí</p>
+                        <p className="font-bold text-lg text-primary">{shipment.destí}</p>
                     </div>
                 </div>
 
@@ -223,7 +233,7 @@ export function TrackingClient() {
                     </div>
                 </div>
 
-                <div className="flex items-start gap-4 md:col-span-2 bg-slate-50 p-6 rounded-xl border border-slate-100">
+                <div className="flex items-start gap-4 bg-slate-50 p-6 rounded-xl border border-slate-100 md:col-span-2">
                     <div className="p-3 bg-white rounded-lg shadow-sm text-primary">
                         <MapPin className="h-6 w-6" />
                     </div>
@@ -232,7 +242,7 @@ export function TrackingClient() {
                         <p className="font-bold text-xl text-primary">{shipment.ubicacio}</p>
                         <p className="text-xs text-muted-foreground mt-2 flex items-center gap-2">
                            <span className="h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
-                           Monitorització per GPS activa en temps real
+                           Monitorització GPS activa
                         </p>
                     </div>
                 </div>
