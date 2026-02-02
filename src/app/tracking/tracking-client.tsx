@@ -60,7 +60,7 @@ export function TrackingClient() {
     setShipment(null);
 
     try {
-      // Fem servir l'ID d'API correcte i normalitzem la cerca
+      // Fem servir l'ID d'API correcte 652i6tgub4wya
       const response = await fetch(
         `https://sheetdb.io/api/v1/652i6tgub4wya/search?tracking_code=${encodeURIComponent(trackingCode.trim())}`
       );
@@ -71,15 +71,15 @@ export function TrackingClient() {
 
       if (data && data.length > 0) {
         const raw = data[0];
-        // Mapegem els camps per assegurar que es llegeixen independentment de la capitalització
+        // Normalització de camps segons les columnes del teu Excel
         const normalized: ShipmentData = {
-          id: raw.id || raw.ID || raw.Id || "N/A",
-          tracking_code: raw.tracking_code || raw.Tracking_code || trackingCode,
-          origen: raw.origen || raw.Origen || raw.origin || raw.Origin || "No especificat",
-          destí: raw.destí || raw.Destí || raw.desti || raw.Desti || raw.destination || raw.Destination || "No especificat",
-          estat: raw.estat || raw.Estat || raw.status || raw.Status || "En magatzem",
-          ubicacio: raw.ubicacio || raw.Ubicacio || raw.location || raw.Location || raw.ubicación || raw.Ubicación || "Pendent d'actualitzar",
-          eta: raw.eta || raw.ETA || raw.Eta || "Pendent",
+          id: raw.id || raw.ID || "N/A",
+          tracking_code: raw.tracking_code || trackingCode,
+          origen: raw.origen || raw.Origen || raw.origin || "No especificat",
+          destí: raw.destí || raw.Destí || raw.destination || "No especificat",
+          estat: raw.estat || raw.Estat || raw.status || "En magatzem",
+          ubicacio: raw.ubicacio || raw.Ubicacio || raw.location || "Pendent d'actualitzar",
+          eta: raw.eta || raw.ETA || "Pendent",
         };
         setShipment(normalized);
       } else {

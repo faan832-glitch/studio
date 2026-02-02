@@ -37,7 +37,7 @@ export function LoginForm() {
       const encodedUsername = encodeURIComponent(username.trim());
       const encodedPassword = encodeURIComponent(password.trim());
       
-      // Crida a la pestanya 'usuaris' amb els camps exactes: usuari i password
+      // Crida a la pestanya 'usuaris' amb l'ID correcte i els camps de l'Excel
       const response = await fetch(
         `https://sheetdb.io/api/v1/652i6tgub4wya/search?sheet=usuaris&usuari=${encodedUsername}&password=${encodedPassword}`
       );
@@ -52,9 +52,9 @@ export function LoginForm() {
       if (Array.isArray(data) && data.length > 0) {
         const user = data[0] as UserData;
         
-        // Guardem les dades al localStorage
-        localStorage.setItem("userName", user.nom || user.usuari);
-        localStorage.setItem("userCompany", user.empresa || "Client SwiftShip");
+        // Guardem les dades al localStorage segons els encapçalaments de l'Excel
+        localStorage.setItem("userName", user.nom);
+        localStorage.setItem("userCompany", user.empresa);
         
         // Redirigim al dashboard
         router.push("/dashboard");
@@ -82,7 +82,7 @@ export function LoginForm() {
               <Input
                 id="username"
                 name="username"
-                placeholder="El teu nom d'usuari"
+                placeholder="Ex: Àngel"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
