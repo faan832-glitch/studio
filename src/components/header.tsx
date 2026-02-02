@@ -1,23 +1,22 @@
+
 "use client";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
+import { Menu, UserCircle } from "lucide-react";
 import React from "react";
 import { usePathname } from 'next/navigation';
 import { Logo } from "./icons";
 
 const navLinks = [
-  { name: "Inicio", href: "/" },
-  { name: "Servicios", href: "/servicios" },
-  { name: "Rutas", href: "/rutas" },
+  { name: "Inici", href: "/" },
+  { name: "Serveis", href: "/servicios" },
+  { name: "Rutes", href: "/rutas" },
   { name: "Flota", href: "/flota" },
-  { name: "Nosotros", href: "/nosotros" },
-  { name: "Blog", href: "/blog" },
-  { name: "Contacto", href: "/contacto" },
-  { name: "Optimizar Ruta", href: "/optimize-route" },
-  { name: "Seguimiento", href: "/tracking" },
+  { name: "Nosaltres", href: "/nosotros" },
+  { name: "Seguiment", href: "/tracking" },
+  { name: "Optimitzar Ruta", href: "/optimize-route" },
 ];
 
 export function Header() {
@@ -52,7 +51,7 @@ export function Header() {
               key={link.name}
               href={link.href}
               onClick={(e) => handleScroll(e, link.href)}
-              className="transition-colors hover:text-primary"
+              className="transition-colors hover:text-primary font-semibold"
             >
               {link.name}
             </Link>
@@ -60,14 +59,17 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-           <Button asChild>
-             <Link href="/login">Àrea Clients</Link>
+           <Button asChild className="hidden sm:flex font-bold">
+             <Link href="/login" className="flex items-center gap-2">
+               <UserCircle className="h-4 w-4" />
+               Àrea Clients
+             </Link>
            </Button>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden">
                 <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle navigation menu</span>
+                <span className="sr-only">Menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
@@ -85,9 +87,13 @@ export function Header() {
                     {link.name}
                   </Link>
                 ))}
-                 <Link href="/login" className="transition-colors hover:text-primary">Àrea Clients</Link>
-                <Button asChild>
-                  <Link href="/cotizar">Cotizar envío</Link>
+                 <Separator className="my-2" />
+                 <Link href="/login" className="transition-colors hover:text-primary flex items-center gap-2">
+                    <UserCircle className="h-5 w-5" />
+                    Àrea Clients
+                 </Link>
+                <Button asChild className="mt-4">
+                  <Link href="/cotizar">Cotitzar enviament</Link>
                 </Button>
               </nav>
             </SheetContent>
@@ -97,3 +103,5 @@ export function Header() {
     </header>
   );
 }
+
+import { Separator } from "@/components/ui/separator";

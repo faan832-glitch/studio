@@ -34,10 +34,11 @@ export function LoginForm() {
     setError(null);
 
     try {
+      // EncodeURIComponent és vital per a caràcters com l'accent d'Àngel
       const encodedUsername = encodeURIComponent(username.trim());
       const encodedPassword = encodeURIComponent(password.trim());
       
-      // Crida a la pestanya 'usuaris' amb l'ID correcte i els camps de l'Excel
+      // Fem servir l'ID d'API correcte i filtrem per la pestanya 'usuaris'
       const response = await fetch(
         `https://sheetdb.io/api/v1/652i6tgub4wya/search?sheet=usuaris&usuari=${encodedUsername}&password=${encodedPassword}`
       );
@@ -48,7 +49,7 @@ export function LoginForm() {
       
       const data = await response.json();
 
-      // SheetDB retorna un array amb els resultats que coincideixen
+      // SheetDB retorna un array buit si no troba res
       if (Array.isArray(data) && data.length > 0) {
         const user = data[0] as UserData;
         
@@ -70,15 +71,15 @@ export function LoginForm() {
 
   return (
     <div className="w-full">
-      <Card className="shadow-2xl border-t-4 border-primary">
+      <Card className="shadow-2xl border-t-4 border-primary bg-white/95 backdrop-blur">
         <form onSubmit={handleLogin}>
           <CardHeader className="space-y-1">
-            <CardTitle className="text-2xl font-bold">Inicia Sessió</CardTitle>
-            <CardDescription>Accedeix a la teva àrea privada de client.</CardDescription>
+            <CardTitle className="text-2xl font-black">Inicia Sessió</CardTitle>
+            <CardDescription className="font-medium">Accedeix a la teva àrea privada de client.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="username">Usuari</Label>
+              <Label htmlFor="username" className="font-bold uppercase text-[10px] tracking-widest text-muted-foreground">Usuari</Label>
               <Input
                 id="username"
                 name="username"
@@ -86,11 +87,11 @@ export function LoginForm() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
-                className="h-11"
+                className="h-12 border-2 focus:border-primary transition-all"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Contrasenya</Label>
+              <Label htmlFor="password" className="font-bold uppercase text-[10px] tracking-widest text-muted-foreground">Contrasenya</Label>
               <Input
                 id="password"
                 name="password"
@@ -99,17 +100,17 @@ export function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="h-11"
+                className="h-12 border-2 focus:border-primary transition-all"
               />
             </div>
-             <Button type="submit" disabled={isLoading} className="w-full h-11 text-lg font-bold bg-primary hover:bg-primary/90 shadow-md">
+             <Button type="submit" disabled={isLoading} className="w-full h-12 text-lg font-black bg-primary hover:bg-primary/90 shadow-xl mt-4">
               {isLoading ? (
                 <>
                   <Loader className="mr-2 h-5 w-5 animate-spin" /> Verificant...
                 </>
               ) : (
                 <>
-                  <LogIn className="mr-2 h-5 w-5" /> Entrar
+                  <LogIn className="mr-2 h-5 w-5" /> Entrar al Panell
                 </>
               )}
             </Button>
@@ -118,15 +119,10 @@ export function LoginForm() {
       </Card>
       
       {error && (
-        <Card className="mt-6 bg-destructive/10 border-destructive/30 text-destructive-foreground animate-in fade-in slide-in-from-top-2">
-          <CardHeader className="flex-row items-center gap-3 py-3">
-            <AlertCircle className="h-6 w-6 text-destructive" />
-            <CardTitle className="text-destructive text-sm font-bold uppercase tracking-wider">Error d'accés</CardTitle>
-          </CardHeader>
-          <CardContent className="pb-4 pt-0">
-            <p className="text-sm font-medium">{error}</p>
-          </CardContent>
-        </Card>
+        <div className="mt-6 p-4 rounded-xl bg-destructive/10 border-2 border-destructive/30 text-destructive animate-in fade-in slide-in-from-top-2 flex items-center gap-3">
+          <AlertCircle className="h-5 w-5 shrink-0" />
+          <p className="text-sm font-black uppercase tracking-tight">{error}</p>
+        </div>
       )}
     </div>
   );
