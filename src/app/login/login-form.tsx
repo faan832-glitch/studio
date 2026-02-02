@@ -37,8 +37,7 @@ export function LoginForm() {
       const encodedUsername = encodeURIComponent(username.trim());
       const encodedPassword = encodeURIComponent(password.trim());
       
-      // Fem servir l'ID de l'API correcte (652i6tgub4wya) i busquem a la pestanya 'usuaris'
-      // L'API de SheetDB retorna un array amb les files que coincideixen amb els paràmetres
+      // Crida a la pestanya 'usuaris' amb els camps exactes: usuari i password
       const response = await fetch(
         `https://sheetdb.io/api/v1/652i6tgub4wya/search?sheet=usuaris&usuari=${encodedUsername}&password=${encodedPassword}`
       );
@@ -47,23 +46,23 @@ export function LoginForm() {
         throw new Error("Error en la connexió amb el servidor.");
       }
       
-      const data: UserData[] = await response.json();
+      const data = await response.json();
 
-      // Si data és un array amb almenys un element, les dades són correctes
+      // SheetDB retorna un array amb els resultats que coincideixen
       if (Array.isArray(data) && data.length > 0) {
-        const user = data[0];
+        const user = data[0] as UserData;
         
-        // Guardem les dades al localStorage per identificar l'usuari a les altres pàgines
-        localStorage.setItem("userName", user.nom);
-        localStorage.setItem("userCompany", user.empresa);
+        // Guardem les dades al localStorage
+        localStorage.setItem("userName", user.nom || user.usuari);
+        localStorage.setItem("userCompany", user.empresa || "Client SwiftShip");
         
-        // Redirigim al dashboard privat
+        // Redirigim al dashboard
         router.push("/dashboard");
       } else {
-        setError("Dades incorrectes. Si us plau, verifica les teves credencials.");
+        setError("Dades incorrectes. Verifica l'usuari i la contrasenya.");
       }
     } catch (err) {
-      setError("Hi ha hagut un problema durant l'inici de sessió. Intenta-ho més tard.");
+      setError("Hi ha hagut un problema amb l'accés. Intenta-ho més tard.");
     } finally {
       setIsLoading(false);
     }

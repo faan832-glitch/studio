@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -59,6 +60,7 @@ export function TrackingClient() {
     setShipment(null);
 
     try {
+      // Fem servir l'ID d'API correcte i normalitzem la cerca
       const response = await fetch(
         `https://sheetdb.io/api/v1/652i6tgub4wya/search?tracking_code=${encodeURIComponent(trackingCode.trim())}`
       );
@@ -69,6 +71,7 @@ export function TrackingClient() {
 
       if (data && data.length > 0) {
         const raw = data[0];
+        // Mapegem els camps per assegurar que es llegeixen independentment de la capitalització
         const normalized: ShipmentData = {
           id: raw.id || raw.ID || raw.Id || "N/A",
           tracking_code: raw.tracking_code || raw.Tracking_code || trackingCode,
