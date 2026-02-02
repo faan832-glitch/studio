@@ -40,7 +40,7 @@ export function Header() {
   };
 
   return (
-    <header id="inicio" className="sticky top-0 z-50 w-full bg-accent/95 backdrop-blur supports-[backdrop-filter]:bg-accent/60">
+    <header id="inicio" className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
       <div className="container flex h-16 max-w-7xl items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Logo />
@@ -86,7 +86,7 @@ export function Header() {
                   </Link>
                 ))}
                  <Link href="/login" className="transition-colors hover:text-primary">Àrea Clients</Link>
-                <Button className="bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
+                <Button asChild>
                   <Link href="/cotizar">Cotizar envío</Link>
                 </Button>
               </nav>
