@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-truck",
-      "description": "A semi-trailer truck on a highway at dusk",
-      "imageUrl": "https://images.unsplash.com/photo-1579586337278-35d180611835?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0cnVjayUyMHJvYWR8ZW58MHx8fHwxNzE5NTk0MjQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "truck road"
+      "description": "A white truck driving on a highway with a sunset in the background",
+      "imageUrl": "https://images.unsplash.com/photo-1616843440882-77a21332f140?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0cnVjayUyMGhpZ2h3YXl8ZW58MHx8fHwxNzY0MTAwMDAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "truck highway"
     },
     {
       "id": "service-national",
@@ -21,7 +21,7 @@
     {
       "id": "service-heavy-load",
       "description": "A large truck carrying heavy machinery",
-      "imageUrl": "https://images.unsplash.com/photo-1649829726631-fcd218631ab5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWF2eSUyMG1hY2hpbmVyeXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1649829726631-fcd218631ab5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWF2eSUyMG1hY2hpbmVyeXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "heavy machinery"
     },
     {
@@ -33,13 +33,13 @@
     {
       "id": "service-logistics",
       "description": "A modern warehouse with workers and packages",
-      "imageUrl": "https://images.unsplash.com/photo-1565891741441-64926e441838?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3YXJlaG91c2UlMjBsb2dpc3RpY3N8ZW58MHx8fHwxNzY0MDA3NDQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1565891741441-64926e441838?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3YXJlaG91c2UlMjBsb2dpc3RpY3N8ZW58MHx8fHwxNzY0MDA3NDQ1fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "warehouse logistics"
     },
     {
       "id": "fleet-long-distance",
       "description": "A large semi-truck for long distance transport",
-      "imageUrl": "https://images.unsplash.com/photo-1631744591853-998c4308bbb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzZW1pJTIwdHJ1Y2t8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1631744591853-998c4308bbb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzZW1pJTIwdHJ1Y2t8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "semi truck"
     },
     {
@@ -63,19 +63,19 @@
     {
       "id": "routes-map",
       "description": "A stylized map showing national and international routes",
-      "imageUrl": "https://images.unsplash.com/photo-1524661135-423995f22d0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NjQwODM5Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1524661135-423995f22d0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NjQwODM5Mjh8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "world map"
     },
     {
       "id": "testimonial-1",
       "description": "Avatar for a customer testimonial",
-      "imageUrl": "https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjQwMzQxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjQwMzQxODB8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
       "id": "testimonial-2",
       "description": "Avatar for a customer testimonial",
-      "imageUrl": "https://images.unsplash.com/photo-1598625873873-52f9aefd7d9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzY0MDE0NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1598625873873-52f9aefd7d9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzY0MDE0NzgzfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "woman smiling"
     },
     {
@@ -87,7 +87,7 @@
     {
       "id": "blog-1",
       "description": "Image for a blog post about preparing merchandise",
-      "imageUrl": "https://images.unsplash.com/photo-1663625318264-695d2d04f11a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwYWNraW5nJTIwYm94ZXN8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1663625318264-695d2d04f11a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwYWNraW5nJTIwYm94ZXN8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "packing boxes"
     },
     {
