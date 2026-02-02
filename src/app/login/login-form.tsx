@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -9,8 +10,11 @@ import { Label } from "@/components/ui/label";
 import { AlertCircle, Loader, LogIn } from "lucide-react";
 
 type UserData = {
+  usuari: string;
+  password: string;
   nom: string;
   empresa: string;
+  rol: string;
 };
 
 export function LoginForm() {
@@ -30,11 +34,13 @@ export function LoginForm() {
     setError(null);
 
     try {
-      const encodedUsername = encodeURIComponent(username);
-      const encodedPassword = encodeURIComponent(password);
-      // Fem servir l'API de SheetDB amb el paràmetre de la pestanya 'usuaris'
+      const encodedUsername = encodeURIComponent(username.trim());
+      const encodedPassword = encodeURIComponent(password.trim());
+      
+      // Fem servir l'ID de l'API correcte (652i6tgub4wya) i busquem a la pestanya 'usuaris'
+      // L'API de SheetDB retorna un array amb les files que coincideixen amb els paràmetres
       const response = await fetch(
-        `https://sheetdb.io/api/v1/fhhygs9kd6fhi/search?sheet=usuaris&usuari=${encodedUsername}&password=${encodedPassword}`
+        `https://sheetdb.io/api/v1/652i6tgub4wya/search?sheet=usuaris&usuari=${encodedUsername}&password=${encodedPassword}`
       );
       
       if (!response.ok) {
@@ -43,12 +49,15 @@ export function LoginForm() {
       
       const data: UserData[] = await response.json();
 
-      if (data && data.length > 0) {
+      // Si data és un array amb almenys un element, les dades són correctes
+      if (Array.isArray(data) && data.length > 0) {
         const user = data[0];
-        // Guardem les dades al localStorage
+        
+        // Guardem les dades al localStorage per identificar l'usuari a les altres pàgines
         localStorage.setItem("userName", user.nom);
         localStorage.setItem("userCompany", user.empresa);
-        // Redirigim al dashboard
+        
+        // Redirigim al dashboard privat
         router.push("/dashboard");
       } else {
         setError("Dades incorrectes. Si us plau, verifica les teves credencials.");
