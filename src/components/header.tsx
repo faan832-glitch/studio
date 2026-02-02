@@ -61,7 +61,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-           <Button variant="outline" asChild className="hidden sm:flex">
+           <Button asChild className="hidden sm:flex">
              <Link href="/login">Àrea Clients</Link>
            </Button>
           <Sheet>
