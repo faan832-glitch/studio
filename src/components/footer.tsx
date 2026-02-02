@@ -22,9 +22,8 @@ export function Footer() {
       <div className="container px-4 md:px-6 py-12">
         <div className="grid gap-8 grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-1 space-y-4">
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center">
               <Logo />
-              <span className="font-bold text-lg">transankouri</span>
             </Link>
             <p className="text-sm text-muted-foreground">
               Transporte rápido, seguro y confiable.
