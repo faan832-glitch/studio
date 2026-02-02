@@ -9,14 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AlertCircle, Loader, LogIn } from "lucide-react";
 
-type UserData = {
-  usuari: string;
-  password: string;
-  nom: string;
-  empresa: string;
-  rol: string;
-};
-
 export function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -34,37 +26,31 @@ export function LoginForm() {
     setError(null);
 
     try {
-      // API ID per a la teva SheetDB
       const apiId = "652i6tgub4wya";
-      const sheetName = "usuaris";
+      const url = `https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`;
       
-      // Fem la cerca exacta a la pestanya 'usuaris'
-      // Utilitzem encodeURIComponent per gestionar l'accent d'Àngel correctament
-      const searchUrl = `https://sheetdb.io/api/v1/${apiId}/search?sheet=${sheetName}&usuari=${encodeURIComponent(username.trim())}&password=${encodeURIComponent(password.trim())}`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Error en la connexió");
       
-      const response = await fetch(searchUrl);
-      
-      if (!response.ok) {
-        throw new Error("Error en la connexió amb el servidor.");
-      }
-      
-      const data = await response.json();
+      const dades = await response.json();
 
-      // SheetDB retorna un array buit si no troba cap coincidència
-      if (Array.isArray(data) && data.length > 0) {
-        const user = data[0] as UserData;
+      // Buscar coincidència segons la lògica demanada
+      const usuariTrobat = dades.find(
+        (fila: any) => fila.usuari === username && fila.password === password
+      );
+
+      if (usuariTrobat) {
+        // Guardar dades al navegador exactament com s'ha demanat
+        localStorage.setItem("nom", usuariTrobat.nom);
+        localStorage.setItem("empresa", usuariTrobat.empresa);
+        localStorage.setItem("rol", usuariTrobat.rol);
+        localStorage.setItem("usuari", usuariTrobat.usuari);
         
-        // Guardem les dades al localStorage tal com s'ha demanat
-        localStorage.setItem("userName", user.nom || user.Nom || "");
-        localStorage.setItem("userCompany", user.empresa || user.Empresa || "");
-        
-        // Redirigim al dashboard
         router.push("/dashboard");
       } else {
         setError("Dades incorrectes. Verifica l'usuari i la contrasenya.");
       }
     } catch (err) {
-      console.error("Login Error:", err);
       setError("Hi ha hagut un problema amb l'accés. Intenta-ho més tard.");
     } finally {
       setIsLoading(false);
@@ -84,7 +70,6 @@ export function LoginForm() {
               <Label htmlFor="username" className="font-bold uppercase text-[10px] tracking-widest text-muted-foreground">Usuari</Label>
               <Input
                 id="username"
-                name="username"
                 placeholder="Ex: Àngel"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -96,7 +81,6 @@ export function LoginForm() {
               <Label htmlFor="password" className="font-bold uppercase text-[10px] tracking-widest text-muted-foreground">Contrasenya</Label>
               <Input
                 id="password"
-                name="password"
                 type="password"
                 placeholder="La teva contrasenya"
                 value={password}
