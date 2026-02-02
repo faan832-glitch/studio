@@ -34,12 +34,12 @@ export function LoginForm() {
     setError(null);
 
     try {
-      // SheetDB API ID: 652i6tgub4wya
-      // Fem la cerca exacta a la pestanya 'usuaris'
-      // EncodeURIComponent és vital per a caràcters com l'accent d'Àngel
+      // API ID per a la teva SheetDB
       const apiId = "652i6tgub4wya";
       const sheetName = "usuaris";
       
+      // Fem la cerca exacta a la pestanya 'usuaris'
+      // Utilitzem encodeURIComponent per gestionar l'accent d'Àngel correctament
       const searchUrl = `https://sheetdb.io/api/v1/${apiId}/search?sheet=${sheetName}&usuari=${encodeURIComponent(username.trim())}&password=${encodeURIComponent(password.trim())}`;
       
       const response = await fetch(searchUrl);
@@ -54,7 +54,7 @@ export function LoginForm() {
       if (Array.isArray(data) && data.length > 0) {
         const user = data[0] as UserData;
         
-        // Guardem les dades al localStorage segons les columnes de l'Excel
+        // Guardem les dades al localStorage tal com s'ha demanat
         localStorage.setItem("userName", user.nom || user.Nom || "");
         localStorage.setItem("userCompany", user.empresa || user.Empresa || "");
         

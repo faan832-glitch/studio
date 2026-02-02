@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -5,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Building, LogOut, User, LayoutDashboard, Package, Clock } from "lucide-react";
+import { Building, LogOut, User, LayoutDashboard, Package, Clock, ShieldCheck } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function UserProfile() {
@@ -15,21 +16,22 @@ export function UserProfile() {
   const router = useRouter();
 
   useEffect(() => {
-    // Verifiquem si hi ha dades al localStorage
+    // Comprovem si hi ha dades al localStorage
     const name = localStorage.getItem("userName");
     const company = localStorage.getItem("userCompany");
 
-    if (name && company) {
+    if (name) {
       setUserName(name);
-      setUserCompany(company);
+      setUserCompany(company || "Empresa no especificada");
+      setIsLoading(false);
     } else {
-      // Si no hi ha dades, redirigir al login
+      // Si no hi ha dades, redirigir al login immediatament
       router.push("/login");
     }
-    setIsLoading(false);
   }, [router]);
 
   const handleLogout = () => {
+    // Esborrar dades i sortir
     localStorage.removeItem("userName");
     localStorage.removeItem("userCompany");
     router.push("/login");
@@ -69,15 +71,21 @@ export function UserProfile() {
         
         <CardHeader className="pt-16 pb-8 border-b px-8 sm:px-12 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="space-y-1">
-            <CardTitle className="text-4xl font-black tracking-tight text-primary">Benvingut, {userName}</CardTitle>
+            <div className="flex items-center justify-center sm:justify-start gap-2 mb-2">
+                <ShieldCheck className="h-5 w-5 text-emerald-600" />
+                <span className="text-xs font-black uppercase tracking-widest text-emerald-600">Sessió Segura</span>
+            </div>
+            <CardTitle className="text-3xl font-black tracking-tight text-primary">
+                Benvingut a la teva zona privada, <span className="text-blue-600">{userName}</span>
+            </CardTitle>
             <CardDescription className="flex items-center justify-center sm:justify-start gap-2 text-xl font-bold text-slate-500">
                 <Building className="h-5 w-5" />
                 <span>{userCompany}</span>
             </CardDescription>
           </div>
-          <Button onClick={handleLogout} variant="outline" className="border-2 hover:bg-slate-50 font-bold transition-all">
-            <LogOut className="mr-2 h-4 w-4" />
-            Tancar Sessió
+          <Button onClick={handleLogout} variant="destructive" className="font-black px-8 h-12 shadow-lg transition-all hover:scale-105">
+            <LogOut className="mr-2 h-5 w-5" />
+            Sortir
           </Button>
         </CardHeader>
 
