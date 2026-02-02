@@ -34,14 +34,15 @@ export function LoginForm() {
     setError(null);
 
     try {
+      // SheetDB API ID: 652i6tgub4wya
+      // Fem la cerca exacta a la pestanya 'usuaris'
       // EncodeURIComponent és vital per a caràcters com l'accent d'Àngel
-      const encodedUsername = encodeURIComponent(username.trim());
-      const encodedPassword = encodeURIComponent(password.trim());
+      const apiId = "652i6tgub4wya";
+      const sheetName = "usuaris";
       
-      // Fem servir l'ID d'API correcte i filtrem per la pestanya 'usuaris'
-      const response = await fetch(
-        `https://sheetdb.io/api/v1/652i6tgub4wya/search?sheet=usuaris&usuari=${encodedUsername}&password=${encodedPassword}`
-      );
+      const searchUrl = `https://sheetdb.io/api/v1/${apiId}/search?sheet=${sheetName}&usuari=${encodeURIComponent(username.trim())}&password=${encodeURIComponent(password.trim())}`;
+      
+      const response = await fetch(searchUrl);
       
       if (!response.ok) {
         throw new Error("Error en la connexió amb el servidor.");
@@ -49,13 +50,13 @@ export function LoginForm() {
       
       const data = await response.json();
 
-      // SheetDB retorna un array buit si no troba res
+      // SheetDB retorna un array buit si no troba cap coincidència
       if (Array.isArray(data) && data.length > 0) {
         const user = data[0] as UserData;
         
-        // Guardem les dades al localStorage segons els encapçalaments de l'Excel
-        localStorage.setItem("userName", user.nom);
-        localStorage.setItem("userCompany", user.empresa);
+        // Guardem les dades al localStorage segons les columnes de l'Excel
+        localStorage.setItem("userName", user.nom || user.Nom || "");
+        localStorage.setItem("userCompany", user.empresa || user.Empresa || "");
         
         // Redirigim al dashboard
         router.push("/dashboard");
@@ -63,6 +64,7 @@ export function LoginForm() {
         setError("Dades incorrectes. Verifica l'usuari i la contrasenya.");
       }
     } catch (err) {
+      console.error("Login Error:", err);
       setError("Hi ha hagut un problema amb l'accés. Intenta-ho més tard.");
     } finally {
       setIsLoading(false);

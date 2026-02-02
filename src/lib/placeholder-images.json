@@ -57,7 +57,7 @@
     {
       "id": "fleet-special",
       "description": "Un vehicle especial per a càrregues úniques",
-      "imageUrl": "https://images.unsplash.com/photo-1761070792716-0c3a6e09a442?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGVjaWFsJTIwdmVoaWNsZXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1761070792716-0c3a6e09a442?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGVjaWFsJTIwdmVoaWNsZXxlbnwwfHx8fDE3NjQwMDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "special vehicle"
     },
     {
