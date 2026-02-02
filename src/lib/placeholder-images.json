@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-truck",
-      "description": "A white truck driving on a highway with a sunset in the background",
-      "imageUrl": "https://images.unsplash.com/photo-1616843440882-77a21332f140?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0cnVjayUyMGhpZ2h3YXl8ZW58MHx8fHwxNzY0MTAwMDAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "truck highway"
+      "description": "Un tren rojo en las vías por la noche con un fondo azul oscuro",
+      "imageUrl": "https://images.unsplash.com/photo-1606114886102-cadd6a3c3a43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWQlMjB0cmFpbiUyMG5pZ2h0fGVufDB8fHx8MTc2NDEwMDAwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red train"
     },
     {
       "id": "service-national",
@@ -21,73 +21,73 @@
     {
       "id": "service-heavy-load",
       "description": "A large truck carrying heavy machinery",
-      "imageUrl": "https://images.unsplash.com/photo-1649829726631-fcd218631ab5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWF2eSUyMG1hY2hpbmVyeXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1649829726631-fcd218631ab5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWF2eSUyMG1hY2hpbmVyeXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "heavy machinery"
     },
     {
       "id": "service-express",
       "description": "A delivery van moving quickly through a city",
-      "imageUrl": "https://images.unsplash.com/photo-1543860586-b06c9b92f7ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXN0JTIwdmFufGVufDB8fHx8MTc2NDA4NDk3OXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1543860586-b06c9b92f7ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXN0JTIwdmFufGVufDB8fHx8MTc2NDA4NDk3OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fast van"
     },
     {
       "id": "service-logistics",
       "description": "A modern warehouse with workers and packages",
-      "imageUrl": "https://images.unsplash.com/photo-1565891741441-64926e441838?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3YXJlaG91c2UlMjBsb2dpc3RpY3N8ZW58MHx8fHwxNzY0MDA3NDQ1fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1565891741441-64926e441838?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3YXJlaG91c2UlMjBsb2dpc3RpY3N8ZW58MHx8fHwxNzY0MDA3NDQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "warehouse logistics"
     },
     {
       "id": "fleet-long-distance",
       "description": "A large semi-truck for long distance transport",
-      "imageUrl": "https://images.unsplash.com/photo-1631744591853-998c4308bbb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzZW1pJTIwdHJ1Y2t8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1631744591853-998c4308bbb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzZW1pJTIwdHJ1Y2t8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "semi truck"
     },
     {
       "id": "fleet-vans",
       "description": "A fleet of white delivery vans",
-      "imageUrl": "https://images.unsplash.com/photo-1758707845038-1f28b342b487?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkZWxpdmVyeSUyMHZhbnN8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758707845038-1f28b342b487?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkZWxpdmVyeSUyMHZhbnN8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "delivery vans"
     },
     {
       "id": "fleet-refrigerated",
       "description": "A refrigerated truck for temperature-sensitive goods",
-      "imageUrl": "https://images.unsplash.com/photo-1759504994685-29996a2c513a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZWZyaWdlcmF0ZWQlMjB0cnVja3xlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1759504994685-29996a2c513a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZWZyaWdlcmF0ZWQlMjB0cnVja3xlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "refrigerated truck"
     },
     {
       "id": "fleet-special",
       "description": "A special vehicle for unique cargo",
-      "imageUrl": "https://images.unsplash.com/photo-1761070792716-0c3a6e09a442?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGVjaWFsJTIwdmVoaWNsZXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1761070792716-0c3a6e09a442?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGVjaWFsJTIwdmVoaWNsZXxlbnwwfHx8fDE3NjQwODQ5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "special vehicle"
     },
     {
       "id": "routes-map",
       "description": "A stylized map showing national and international routes",
-      "imageUrl": "https://images.unsplash.com/photo-1524661135-423995f22d0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NjQwODM5Mjh8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1524661135-423995f22d0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NjQwODM5Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "world map"
     },
     {
       "id": "testimonial-1",
       "description": "Avatar for a customer testimonial",
-      "imageUrl": "https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjQwMzQxODB8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjQwMzQxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
       "id": "testimonial-2",
       "description": "Avatar for a customer testimonial",
-      "imageUrl": "https://images.unsplash.com/photo-1598625873873-52f9aefd7d9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzY0MDE0NzgzfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1598625873873-52f9aefd7d9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzY0MDE0NzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman smiling"
     },
     {
       "id": "testimonial-3",
       "description": "Avatar for a customer testimonial",
-      "imageUrl": "https://images.unsplash.com/photo-1562788869-4ed32648eb72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzY0MDIyMzkwfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1562788869-4ed32648eb72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzY0MDIyMzkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man professional"
     },
     {
       "id": "blog-1",
       "description": "Image for a blog post about preparing merchandise",
-      "imageUrl": "https://images.unsplash.com/photo-1663625318264-695d2d04f11a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwYWNraW5nJTIwYm94ZXN8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1663625318264-695d2d04f11a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwYWNraW5nJTIwYm94ZXN8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "packing boxes"
     },
     {
@@ -99,13 +99,13 @@
     {
       "id": "blog-3",
       "description": "Image for a blog post about international shipping",
-      "imageUrl": "https://images.unsplash.com/photo-1482351437900-d57cf1b9cd37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhaXJwb3J0JTIwY2FyZ298ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1482351437900-d57cf1b9cd37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhaXJwb3J0JTIwY2FyZ298ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "airport cargo"
     },
     {
       "id": "contact-map",
       "description": "Interactive map showing company location",
-      "imageUrl": "https://images.unsplash.com/photo-1717343823307-973d0903d222?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2NDA0OTMxNnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1717343823307-973d0903d222?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2NDA0OTMxNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "city map"
     }
   ]
