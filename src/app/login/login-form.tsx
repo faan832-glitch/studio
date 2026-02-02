@@ -32,18 +32,23 @@ export function LoginForm() {
     try {
       const encodedUsername = encodeURIComponent(username);
       const encodedPassword = encodeURIComponent(password);
+      // Fem servir l'API de SheetDB amb el paràmetre de la pestanya 'usuaris'
       const response = await fetch(
         `https://sheetdb.io/api/v1/fhhygs9kd6fhi/search?sheet=usuaris&usuari=${encodedUsername}&password=${encodedPassword}`
       );
+      
       if (!response.ok) {
         throw new Error("Error en la connexió amb el servidor.");
       }
+      
       const data: UserData[] = await response.json();
 
-      if (data.length > 0) {
+      if (data && data.length > 0) {
         const user = data[0];
+        // Guardem les dades al localStorage
         localStorage.setItem("userName", user.nom);
         localStorage.setItem("userCompany", user.empresa);
+        // Redirigim al dashboard
         router.push("/dashboard");
       } else {
         setError("Dades incorrectes. Si us plau, verifica les teves credencials.");
@@ -56,12 +61,12 @@ export function LoginForm() {
   };
 
   return (
-    <div>
-      <Card className="shadow-lg">
+    <div className="w-full">
+      <Card className="shadow-2xl border-t-4 border-primary">
         <form onSubmit={handleLogin}>
-          <CardHeader>
-            <CardTitle>Inicia Sessió</CardTitle>
-            <CardDescription>Accedeix a la teva àrea privada.</CardDescription>
+          <CardHeader className="space-y-1">
+            <CardTitle className="text-2xl font-bold">Inicia Sessió</CardTitle>
+            <CardDescription>Accedeix a la teva àrea privada de client.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -73,6 +78,7 @@ export function LoginForm() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
+                className="h-11"
               />
             </div>
             <div className="space-y-2">
@@ -85,16 +91,17 @@ export function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                className="h-11"
               />
             </div>
-             <Button type="submit" disabled={isLoading} className="w-full">
+             <Button type="submit" disabled={isLoading} className="w-full h-11 text-lg font-bold bg-primary hover:bg-primary/90 shadow-md">
               {isLoading ? (
                 <>
-                  <Loader className="mr-2 h-4 w-4 animate-spin" /> Verificant...
+                  <Loader className="mr-2 h-5 w-5 animate-spin" /> Verificant...
                 </>
               ) : (
                 <>
-                  <LogIn className="mr-2 h-4 w-4" /> Entrar
+                  <LogIn className="mr-2 h-5 w-5" /> Entrar
                 </>
               )}
             </Button>
@@ -103,13 +110,13 @@ export function LoginForm() {
       </Card>
       
       {error && (
-        <Card className="mt-4 bg-destructive/10 border-destructive text-destructive-foreground">
-          <CardHeader className="flex-row items-center gap-2 pb-2">
-            <AlertCircle className="h-5 w-5 text-destructive" />
-            <CardTitle className="text-destructive text-base">Error d'accés</CardTitle>
+        <Card className="mt-6 bg-destructive/10 border-destructive/30 text-destructive-foreground animate-in fade-in slide-in-from-top-2">
+          <CardHeader className="flex-row items-center gap-3 py-3">
+            <AlertCircle className="h-6 w-6 text-destructive" />
+            <CardTitle className="text-destructive text-sm font-bold uppercase tracking-wider">Error d'accés</CardTitle>
           </CardHeader>
-          <CardContent className="pt-0">
-            <p>{error}</p>
+          <CardContent className="pb-4 pt-0">
+            <p className="text-sm font-medium">{error}</p>
           </CardContent>
         </Card>
       )}
