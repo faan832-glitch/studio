@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -8,7 +7,7 @@ import { Footer } from "@/components/footer";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Loader, Printer, ArrowLeft, FileText, User, Calendar, Phone, Mail, MapPin } from "lucide-react";
+import { Loader, Printer, ArrowLeft, FileText, User, Calendar } from "lucide-react";
 import { Logo } from "@/components/icons";
 
 interface DocumentLine {
@@ -65,7 +64,7 @@ export default function DocumentsPage() {
       try {
         const apiId = "652i6tgub4wya";
         
-        // 1. Fetch Users Metadata
+        // 1. Fetch Users Metadata per al creuament relacional
         const usersResponse = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`);
         if (!usersResponse.ok) throw new Error("No s'han pogut carregar les dades d'usuaris.");
         const usersData: UserFiscalData[] = await usersResponse.json();
@@ -75,12 +74,12 @@ export default function DocumentsPage() {
         }, {} as Record<string, UserFiscalData>);
         setUserMetadata(usersMap);
 
-        // 2. Fetch Document Lines
+        // 2. Fetch Document Lines de la pestanya documents
         const docsResponse = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=documents`);
         if (!docsResponse.ok) throw new Error("No s'han pogut carregar els documents.");
         const docsData: DocumentLine[] = await docsResponse.json();
 
-        // 3. Filter based on Role
+        // 3. Filtratge segons ROL
         const role = savedRol?.toLowerCase() || "client";
         const isAdmin = ["admin", "administrador", "treballador"].includes(role);
         
@@ -88,7 +87,7 @@ export default function DocumentsPage() {
           ? docsData 
           : docsData.filter(doc => doc.usuari === savedUsuari);
 
-        // 4. Group by num_factura
+        // 4. Agrupació per num_factura
         const grouped = filteredDocs.reduce((acc, line) => {
           if (!acc[line.num_factura]) {
             acc[line.num_factura] = {
@@ -178,9 +177,7 @@ export default function DocumentsPage() {
               </Button>
             </div>
 
-            {/* ZONA FACTURA A4 */}
             <div id="zona-factura" className="bg-white shadow-2xl p-12 md:p-16 text-slate-800 font-body min-h-[297mm]">
-              {/* Header Factura */}
               <div className="flex justify-between items-start border-b-4 border-primary pb-8 mb-12">
                 <div className="space-y-4">
                   <Logo className="h-10 w-auto" />
@@ -195,11 +192,10 @@ export default function DocumentsPage() {
                 </div>
               </div>
 
-              {/* Dades Fiscals Grid */}
               <div className="grid grid-cols-2 gap-12 mb-16">
                 <div className="space-y-4">
                   <h3 className="text-xs font-black text-primary uppercase tracking-widest border-b pb-2">Emissor</h3>
-                  <div className="font-black text-xl">TRANSANKOURI SL</div>
+                  <div className="font-black text-xl text-primary">TRANSANKOURI SL</div>
                   <div className="text-sm text-slate-600 leading-relaxed font-medium">
                     CIF: B12345678<br />
                     Carrer de la Logística, 123<br />
@@ -210,7 +206,7 @@ export default function DocumentsPage() {
                 </div>
                 <div className="space-y-4">
                   <h3 className="text-xs font-black text-primary uppercase tracking-widest border-b pb-2">Client</h3>
-                  <div className="font-black text-xl uppercase">{clientData?.empresa || selectedInvoice.usuari}</div>
+                  <div className="font-black text-xl uppercase text-primary">{clientData?.empresa || selectedInvoice.usuari}</div>
                   <div className="text-sm text-slate-600 leading-relaxed font-medium">
                     NOM: {clientData?.usuari || selectedInvoice.usuari}<br />
                     NIF/CIF: {clientData?.fiscalid || "N/A"}<br />
@@ -220,13 +216,12 @@ export default function DocumentsPage() {
                 </div>
               </div>
 
-              {/* Taula de Conceptes */}
               <div className="mb-16">
                 <Table>
                   <TableHeader className="bg-slate-50 border-y-2 border-slate-200">
                     <TableRow>
                       <TableHead className="font-black text-primary uppercase text-[10px] tracking-widest">Albarà</TableHead>
-                      <TableHead className="font-black text-primary uppercase text-[10px] tracking-widest">Concepte / Servei</TableHead>
+                      <TableHead className="font-black text-primary uppercase text-[10px] tracking-widest">Concepte</TableHead>
                       <TableHead className="text-right font-black text-primary uppercase text-[10px] tracking-widest">Preu</TableHead>
                       <TableHead className="text-right font-black text-primary uppercase text-[10px] tracking-widest">Uni.</TableHead>
                       <TableHead className="text-right font-black text-primary uppercase text-[10px] tracking-widest">Dte.</TableHead>
@@ -255,7 +250,6 @@ export default function DocumentsPage() {
                 </Table>
               </div>
 
-              {/* Totals i Resum IVA */}
               <div className="flex justify-end mb-16">
                 <div className="w-full max-w-sm space-y-4">
                   <div className="bg-slate-50 p-6 rounded-2xl space-y-3">
@@ -284,7 +278,6 @@ export default function DocumentsPage() {
                 </div>
               </div>
 
-              {/* Peu Legal */}
               <div className="mt-auto pt-12 border-t border-slate-100 text-[9px] text-slate-400 leading-relaxed font-medium">
                 <p className="mb-4">
                   <strong>AVÍS LEGAL:</strong> Inscrita al Registre Mercantil de Madrid, Tom 12345, Foli 67, Full M-89012. 
@@ -315,10 +308,10 @@ export default function DocumentsPage() {
                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60">Arxiu Digital</span>
                 </div>
                 <h1 className="text-4xl font-black tracking-tight text-primary sm:text-6xl uppercase italic">
-                  Els meus <span className="text-blue-600">Documents</span>
+                  Les meves <span className="text-blue-600">Factures</span>
                 </h1>
                 <p className="text-slate-500 font-medium text-lg max-w-md">
-                  Consulta i descarrega l'historial complet de les teves factures i serveis logístics realitzats.
+                  Consulta i descarrega l'historial complet dels teus serveis logístics.
                 </p>
               </div>
               <div className="bg-white p-4 rounded-2xl shadow-sm border flex items-center gap-4">
@@ -326,8 +319,8 @@ export default function DocumentsPage() {
                       <User className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Sessió Activa</p>
-                      <p className="font-bold text-primary">{currentUser?.usuari} ({currentUser?.rol})</p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Usuari</p>
+                      <p className="font-bold text-primary">{currentUser?.usuari}</p>
                   </div>
               </div>
             </div>
@@ -344,8 +337,8 @@ export default function DocumentsPage() {
                     <FileText className="h-12 w-12 text-slate-300" />
                 </div>
                 <div className="space-y-2">
-                    <h3 className="text-2xl font-black text-primary">No hi ha factures disponibles</h3>
-                    <p className="text-slate-500 font-medium">Encara no s'ha generat cap document fiscal per a aquest compte.</p>
+                    <h3 className="text-2xl font-black text-primary">No hi ha factures</h3>
+                    <p className="text-slate-500 font-medium">Encara no s'ha generat cap document fiscal.</p>
                 </div>
               </Card>
             )}
@@ -362,14 +355,11 @@ export default function DocumentsPage() {
                            <Calendar className="h-3 w-3" /> {invoice.data}
                         </CardDescription>
                       </div>
-                      <div className="p-2 bg-white rounded-lg shadow-sm">
-                         <FileText className="h-5 w-5 text-blue-600" />
-                      </div>
                     </CardHeader>
                     <CardContent className="p-6 space-y-6 flex-1 flex flex-col justify-between">
                       <div className="space-y-4">
-                        <div className="flex justify-between items-center text-sm font-medium">
-                          <span className="text-slate-400 uppercase tracking-widest text-[10px] font-black">Empresa / Usuari</span>
+                        <div className="flex justify-between items-center text-sm">
+                          <span className="text-slate-400 uppercase tracking-widest text-[10px] font-black">Empresa</span>
                           <span className="text-primary font-bold truncate max-w-[150px]">{userMetadata[invoice.usuari]?.empresa || invoice.usuari}</span>
                         </div>
                         <div className="flex justify-between items-center">
@@ -377,8 +367,8 @@ export default function DocumentsPage() {
                           <span className="text-2xl font-black text-primary">{totalFinal.toFixed(2)}€</span>
                         </div>
                       </div>
-                      <Button onClick={() => setSelectedInvoice(invoice)} className="w-full font-black h-12 shadow-lg group-hover:scale-[1.02] transition-transform">
-                        Gestionar Document
+                      <Button onClick={() => setSelectedInvoice(invoice)} className="w-full font-black h-12 shadow-lg">
+                        Veure Factura
                       </Button>
                     </CardContent>
                   </Card>

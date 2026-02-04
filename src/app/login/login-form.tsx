@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -27,6 +26,7 @@ export function LoginForm() {
 
     try {
       const apiId = "652i6tgub4wya";
+      // Consultant la pestanya usuaris
       const url = `https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`;
       
       const response = await fetch(url);
@@ -34,13 +34,13 @@ export function LoginForm() {
       
       const dades = await response.json();
 
-      // Buscar coincidència segons la lògica demanada
+      // Busquem coincidència exacta amb usuari i password
       const usuariTrobat = dades.find(
         (fila: any) => fila.usuari === username && fila.password === password
       );
 
       if (usuariTrobat) {
-        // Guardar dades al navegador exactament com s'ha demanat
+        // Guardem les dades exactes segons l'Excel: usuari, password, nom, empresa, rol
         localStorage.setItem("nom", usuariTrobat.nom);
         localStorage.setItem("empresa", usuariTrobat.empresa);
         localStorage.setItem("rol", usuariTrobat.rol);
