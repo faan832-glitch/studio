@@ -4,10 +4,11 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, UserCircle } from "lucide-react";
+import { Menu, UserCircle, FileText } from "lucide-react";
 import React from "react";
 import { usePathname } from 'next/navigation';
 import { Logo } from "./icons";
+import { Separator } from "@/components/ui/separator";
 
 const navLinks = [
   { name: "Inici", href: "/" },
@@ -16,6 +17,7 @@ const navLinks = [
   { name: "Flota", href: "/flota" },
   { name: "Nosaltres", href: "/nosotros" },
   { name: "Seguiment", href: "/tracking" },
+  { name: "Factures", href: "/documents" },
   { name: "Optimitzar Ruta", href: "/optimize-route" },
 ];
 
@@ -59,6 +61,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
+           <Button asChild className="hidden sm:flex font-bold" variant="outline">
+             <Link href="/documents" className="flex items-center gap-2">
+               <FileText className="h-4 w-4" />
+               Factures
+             </Link>
+           </Button>
            <Button asChild className="hidden sm:flex font-bold">
              <Link href="/login" className="flex items-center gap-2">
                <UserCircle className="h-4 w-4" />
@@ -103,5 +111,3 @@ export function Header() {
     </header>
   );
 }
-
-import { Separator } from "@/components/ui/separator";

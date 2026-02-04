@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -66,6 +67,7 @@ export default function DocumentsPage() {
         
         // 1. Fetch Users Metadata
         const usersResponse = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`);
+        if (!usersResponse.ok) throw new Error("No s'han pogut carregar les dades d'usuaris.");
         const usersData: UserFiscalData[] = await usersResponse.json();
         const usersMap = usersData.reduce((acc, user) => {
           acc[user.usuari] = user;
@@ -75,6 +77,7 @@ export default function DocumentsPage() {
 
         // 2. Fetch Document Lines
         const docsResponse = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=documents`);
+        if (!docsResponse.ok) throw new Error("No s'han pogut carregar els documents.");
         const docsData: DocumentLine[] = await docsResponse.json();
 
         // 3. Filter based on Role
@@ -101,8 +104,8 @@ export default function DocumentsPage() {
         }, {} as Record<string, GroupedInvoice>);
 
         setInvoices(Object.values(grouped).sort((a, b) => b.num_factura.localeCompare(a.num_factura)));
-      } catch (err) {
-        setError("Error en carregar les dades de facturació.");
+      } catch (err: any) {
+        setError(err.message || "Error en carregar les dades de facturació.");
       } finally {
         setIsLoading(false);
       }
