@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -9,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { AlertCircle, Loader, LogIn } from "lucide-react";
 
 export function LoginForm() {
-  const [username, setUsername] = useState("");
+  const [usuari, setUsuari] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -17,7 +18,7 @@ export function LoginForm() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!username || !password) {
+    if (!usuari || !password) {
       setError("Cal introduir usuari i contrasenya.");
       return;
     }
@@ -26,7 +27,6 @@ export function LoginForm() {
 
     try {
       const apiId = "652i6tgub4wya";
-      // Consultant la pestanya usuaris
       const url = `https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`;
       
       const response = await fetch(url);
@@ -34,17 +34,17 @@ export function LoginForm() {
       
       const dades = await response.json();
 
-      // Busquem coincidència exacta amb usuari i password
+      // Busquem coincidència exacta amb usuari i password segons els noms de columna de l'Excel
       const usuariTrobat = dades.find(
-        (fila: any) => fila.usuari === username && fila.password === password
+        (fila: any) => fila.usuari === usuari && fila.password === password
       );
 
       if (usuariTrobat) {
-        // Guardem les dades exactes segons l'Excel: usuari, password, nom, empresa, rol
+        // Guardem les dades exactes: usuari, nom, empresa, rol
+        localStorage.setItem("usuari", usuariTrobat.usuari);
         localStorage.setItem("nom", usuariTrobat.nom);
         localStorage.setItem("empresa", usuariTrobat.empresa);
         localStorage.setItem("rol", usuariTrobat.rol);
-        localStorage.setItem("usuari", usuariTrobat.usuari);
         
         router.push("/dashboard");
       } else {
@@ -62,23 +62,23 @@ export function LoginForm() {
       <Card className="shadow-2xl border-t-4 border-primary bg-white/95 backdrop-blur">
         <form onSubmit={handleLogin}>
           <CardHeader className="space-y-1">
-            <CardTitle className="text-2xl font-black">Inicia Sessió</CardTitle>
-            <CardDescription className="font-medium">Accedeix a la teva àrea privada de client.</CardDescription>
+            <CardTitle className="text-2xl font-black text-primary">Inicia Sessió</CardTitle>
+            <CardDescription className="font-medium text-slate-500">Accedeix a la teva àrea de client.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="username" className="font-bold uppercase text-[10px] tracking-widest text-muted-foreground">Usuari</Label>
+              <Label htmlFor="usuari" className="font-bold uppercase text-[10px] tracking-widest text-slate-400">Usuari</Label>
               <Input
-                id="username"
+                id="usuari"
                 placeholder="Ex: Àngel"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                value={usuari}
+                onChange={(e) => setUsuari(e.target.value)}
                 required
-                className="h-12 border-2 focus:border-primary transition-all"
+                className="h-12 border-2 focus:border-primary transition-all text-primary font-bold"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password" className="font-bold uppercase text-[10px] tracking-widest text-muted-foreground">Contrasenya</Label>
+              <Label htmlFor="password" className="font-bold uppercase text-[10px] tracking-widest text-slate-400">Contrasenya</Label>
               <Input
                 id="password"
                 type="password"
@@ -86,10 +86,10 @@ export function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="h-12 border-2 focus:border-primary transition-all"
+                className="h-12 border-2 focus:border-primary transition-all text-primary font-bold"
               />
             </div>
-             <Button type="submit" disabled={isLoading} className="w-full h-12 text-lg font-black bg-primary hover:bg-primary/90 shadow-xl mt-4">
+             <Button type="submit" disabled={isLoading} className="w-full h-12 text-lg font-black bg-primary hover:bg-primary/90 shadow-xl mt-4 transition-all hover:scale-[1.02]">
               {isLoading ? (
                 <>
                   <Loader className="mr-2 h-5 w-5 animate-spin" /> Verificant...

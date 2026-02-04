@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -13,7 +14,6 @@ export function UserProfile() {
   const [nom, setNom] = useState<string | null>(null);
   const [usuari, setUsuari] = useState<string | null>(null);
   const [empresa, setEmpresa] = useState<string | null>(null);
-  const [rol, setRol] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
@@ -21,13 +21,11 @@ export function UserProfile() {
     const savedNom = localStorage.getItem("nom");
     const savedUsuari = localStorage.getItem("usuari");
     const savedEmpresa = localStorage.getItem("empresa");
-    const savedRol = localStorage.getItem("rol");
 
     if (savedUsuari) {
       setNom(savedNom);
       setUsuari(savedUsuari);
       setEmpresa(savedEmpresa || "Empresa no especificada");
-      setRol(savedRol);
       setIsLoading(false);
     } else {
       router.push("/login");
@@ -132,18 +130,6 @@ export function UserProfile() {
                 <h3 className="font-black text-lg">Incidències</h3>
               </div>
               <p className="text-muted-foreground text-sm">Reporta qualsevol anomalia en el teu servei logístic ràpidament.</p>
-            </div>
-          </div>
-          
-          <div className="mt-12 p-8 rounded-3xl bg-primary/5 border-2 border-primary/10 flex flex-col md:flex-row items-center gap-8">
-            <div className="p-6 bg-white rounded-2xl shadow-md text-primary">
-              <LayoutDashboard className="h-10 w-10" />
-            </div>
-            <div className="text-center md:text-left space-y-2">
-              <h3 className="text-2xl font-black text-primary">Àrea de Gestió Integral</h3>
-              <p className="text-muted-foreground font-medium max-w-md">
-                Des d'aquí pots accedir a tota la informació logística exclusiva de la teva empresa de forma segura.
-              </p>
             </div>
           </div>
         </CardContent>
