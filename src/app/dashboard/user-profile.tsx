@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Building, LogOut, User, LayoutDashboard, Package, Clock, ShieldCheck, UserCircle, FileText, ArrowRight } from "lucide-react";
+import { Building, LogOut, User, Package, Clock, ShieldCheck, UserCircle, FileText, ArrowRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 
