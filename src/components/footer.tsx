@@ -5,9 +5,8 @@ import { Logo } from "./icons";
 const quickLinks = [
   { name: "Servicios", href: "/servicios" },
   { name: "Rutas", href: "/rutas" },
-  { name: "Flota", href: "/flota" },
-  { name: "Nosotros", href: "/nosotros" },
   { name: "Blog", href: "/blog" },
+  { name: "Nosotros", href: "/nosotros" },
 ];
 
 const legalLinks = [

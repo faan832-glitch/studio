@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -14,7 +13,7 @@ const navLinks = [
   { name: "Inici", href: "/" },
   { name: "Serveis", href: "/servicios" },
   { name: "Rutes", href: "/rutas" },
-  { name: "Flota", href: "/flota" },
+  { name: "Blog", href: "/blog" },
   { name: "Nosaltres", href: "/nosotros" },
   { name: "Seguiment", href: "/tracking" },
   { name: "Optimitzar Ruta", href: "/optimize-route" },
