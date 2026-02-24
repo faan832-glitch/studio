@@ -28,15 +28,16 @@ export function LoginForm() {
     setError(null);
 
     try {
+      // Fem servir l'ID d'API correcte i especifiquem la pestanya "usuaris"
       const apiId = "652i6tgub4wya";
       const url = `https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`;
       
       const response = await fetch(url);
-      if (!response.ok) throw new Error("Error de servidor");
+      if (!response.ok) throw new Error("No s'ha pogut connectar amb la base de dades.");
       
       const dades = await response.json();
 
-      // Busquem coincidència exacta utilitzant els noms de columna de l'Excel
+      // Busquem coincidència exacta utilitzant els noms de columna de l'Excel: usuari, password
       const usuariTrobat = dades.find(
         (fila: any) => 
           String(fila.usuari).trim() === String(usuariInput).trim() && 
@@ -44,7 +45,7 @@ export function LoginForm() {
       );
 
       if (usuariTrobat) {
-        // Guardem totes les dades rellevants al localStorage
+        // Guardem totes les dades rellevants al localStorage tal com s'ha demanat
         localStorage.setItem("usuari", usuariTrobat.usuari);
         localStorage.setItem("nom", usuariTrobat.nom);
         localStorage.setItem("empresa", usuariTrobat.empresa);
@@ -55,7 +56,7 @@ export function LoginForm() {
         setError("Dades incorrectes. Verifica l'usuari i la contrasenya.");
       }
     } catch (err: any) {
-      setError("No s'ha pogut connectar amb el servidor. Revisa la connexió.");
+      setError("Hi ha hagut un problema amb l'accés. Intenta-ho més tard.");
     } finally {
       setIsLoading(false);
     }
