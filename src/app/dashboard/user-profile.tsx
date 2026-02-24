@@ -114,11 +114,11 @@ export function UserProfile() {
                 <div className="p-3 bg-white rounded-xl shadow-sm text-primary group-hover:bg-primary group-hover:text-white transition-colors">
                   <FileText className="h-6 w-6" />
                 </div>
-                <h3 className="font-black text-lg">Facturació</h3>
+                <h3 className="font-black text-lg">Factures</h3>
               </div>
-              <p className="text-muted-foreground text-sm">Gestiona i descarrega les teves factures fiscals en format PDF.</p>
+              <p className="text-muted-foreground text-sm">Consulta, gestiona i descarrega les teves factures en PDF.</p>
               <div className="mt-4 flex items-center text-xs font-black text-primary uppercase tracking-widest">
-                Anar-hi <ArrowRight className="ml-2 h-3 w-3" />
+                Veure Factures <ArrowRight className="ml-2 h-3 w-3" />
               </div>
             </Link>
 
@@ -129,7 +129,7 @@ export function UserProfile() {
                 </div>
                 <h3 className="font-black text-lg">Incidències</h3>
               </div>
-              <p className="text-muted-foreground text-sm">Reporta qualsevol anomalia en el teu servei logístic ràpidament.</p>
+              <p className="text-muted-foreground text-sm">Reporta qualsevol anomalia en el teu servei ràpidament.</p>
             </div>
           </div>
         </CardContent>

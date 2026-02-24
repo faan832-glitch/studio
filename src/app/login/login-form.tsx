@@ -18,10 +18,12 @@ export function LoginForm() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    
     if (!usuariInput || !passwordInput) {
       setError("Cal introduir usuari i contrasenya.");
       return;
     }
+
     setIsLoading(true);
     setError(null);
 
@@ -29,23 +31,12 @@ export function LoginForm() {
       const apiId = "652i6tgub4wya";
       const url = `https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`;
       
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json'
-        }
-      });
-
-      if (!response.ok) throw new Error(`Error de servidor: ${response.status}`);
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Error de servidor");
       
       const dades = await response.json();
 
-      if (!Array.isArray(dades)) {
-        throw new Error("L'API no ha retornat un format vàlid.");
-      }
-
-      // Busquem coincidència exacta amb usuari i password segons els noms de columna de l'Excel
+      // Busquem coincidència exacta utilitzant els noms de columna de l'Excel
       const usuariTrobat = dades.find(
         (fila: any) => 
           String(fila.usuari).trim() === String(usuariInput).trim() && 
@@ -53,20 +44,18 @@ export function LoginForm() {
       );
 
       if (usuariTrobat) {
-        // Guardem les dades exactes segons l'estructura real del teu Excel
+        // Guardem totes les dades rellevants al localStorage
         localStorage.setItem("usuari", usuariTrobat.usuari);
         localStorage.setItem("nom", usuariTrobat.nom);
         localStorage.setItem("empresa", usuariTrobat.empresa);
         localStorage.setItem("rol", usuariTrobat.rol);
         
-        // Redirigir al dashboard
         router.push("/dashboard");
       } else {
         setError("Dades incorrectes. Verifica l'usuari i la contrasenya.");
       }
     } catch (err: any) {
-      console.error("Login Error:", err);
-      setError(`Error d'accés: ${err.message || "Problema de connexió"}`);
+      setError("No s'ha pogut connectar amb el servidor. Revisa la connexió.");
     } finally {
       setIsLoading(false);
     }
@@ -78,7 +67,7 @@ export function LoginForm() {
         <form onSubmit={handleLogin}>
           <CardHeader className="space-y-1">
             <CardTitle className="text-2xl font-black text-primary">Inicia Sessió</CardTitle>
-            <CardDescription className="font-medium text-slate-500">Accedeix a la teva àrea de client.</CardDescription>
+            <CardDescription className="font-medium text-slate-500">Accedeix a la teva àrea de client privada.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -97,7 +86,7 @@ export function LoginForm() {
               <Input
                 id="password"
                 type="password"
-                placeholder="La teva contrasenya"
+                placeholder="Introduir password"
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 required
