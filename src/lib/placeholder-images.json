@@ -2,14 +2,14 @@
   "placeholderImages": [
     {
       "id": "hero-truck",
-      "description": "Un tren vermell en moviment per les vies sota un cel blau marí nocturn",
-      "imageUrl": "https://images.unsplash.com/photo-1515165599668-93f4bd323a65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHh8fHxyZWQlMjB0cmFpbiUyMG5pZ2h0fGVufDB8fHx8MTc2NDA4NDk3OXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "red train"
+      "description": "Transport multimodal i tipus de càrrega logística",
+      "imageUrl": "https://jsvlogistic.com/wp-content/uploads/2025/06/tipos-de-carga-para-el-transporte-multimodal.jpg",
+      "imageHint": "multimodal transport"
     },
     {
       "id": "service-national",
       "description": "Un camió en una carretera regional",
-      "imageUrl": "https://images.unsplash.com/photo-1620455800201-7f00aeef12ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZWxpdmVyeSUyMHZhbnxlbnwwfHx8fDE3NjQwMjE1MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1620455800201-7f00aeef12ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHh8fHxkZWxpdmVyeSUyMHZhbnxlbnwwfHx8fDE3NjQwMjE1MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "delivery van"
     },
     {
@@ -93,7 +93,7 @@
     {
       "id": "blog-2",
       "description": "Imatge per a un post de blog sobre seguiment GPS",
-      "imageUrl": "https://images.unsplash.com/photo-1638447841552-8194177a5536?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxncHMlMjBtYXB8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1638447841552-8194177a5536?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw8fHxncHMlMjBtYXB8ZW58MHx8fHwxNzY0MDg0OTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gps map"
     },
     {
@@ -105,7 +105,7 @@
     {
       "id": "contact-map",
       "description": "Mapa interactiu que mostra la ubicació de l'enviaments",
-      "imageUrl": "https://images.unsplash.com/photo-1717343823307-973d0903d222?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2NDA0OTMxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1717343823307-973d0903d222?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw8fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2NDA0OTMxNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "city map"
     }
   ]
