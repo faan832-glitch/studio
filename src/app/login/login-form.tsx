@@ -40,7 +40,7 @@ export function LoginForm() {
       // Busquem coincidència exacta utilitzant els noms de columna de l'Excel: usuari, password
       const usuariTrobat = dades.find(
         (fila: any) => 
-          String(fila.usuari).trim() === String(usuariInput).trim() && 
+          String(fila.usuari).trim().toLowerCase() === String(usuariInput).trim().toLowerCase() && 
           String(fila.password).trim() === String(passwordInput).trim()
       );
 
