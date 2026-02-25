@@ -1,5 +1,6 @@
+
 import Link from "next/link";
-import { Linkedin, Twitter, Facebook } from "lucide-react";
+import { Linkedin, Twitter, Facebook, Mail } from "lucide-react";
 import { Logo } from "./icons";
 
 const quickLinks = [
@@ -29,6 +30,17 @@ export function Footer() {
             <p className="text-sm text-muted-foreground">
               Transport ràpid, segur i confiable per a les teves mercaderies.
             </p>
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+               <Mail className="h-3 w-3" />
+               <a 
+                href="mailto:faan832@vidalibarraquer.net" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors"
+               >
+                 faan832@vidalibarraquer.net
+               </a>
+            </div>
           </div>
           <div>
             <h3 className="font-semibold mb-4 text-primary font-headline">Navegació</h3>
