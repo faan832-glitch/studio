@@ -16,7 +16,7 @@ const navLinks = [
   { name: "Blog", href: "/blog" },
   { name: "Nosaltres", href: "/nosotros" },
   { name: "Seguiment", href: "/tracking" },
-  { name: "Optimitzar Ruta", href: "/optimize-route" },
+  { name: "Contacte", href: "/contacto" },
 ];
 
 export function Header() {

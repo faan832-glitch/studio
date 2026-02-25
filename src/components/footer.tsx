@@ -3,16 +3,18 @@ import { Linkedin, Twitter, Facebook } from "lucide-react";
 import { Logo } from "./icons";
 
 const quickLinks = [
-  { name: "Servicios", href: "/servicios" },
-  { name: "Rutas", href: "/rutas" },
+  { name: "Inici", href: "/" },
+  { name: "Serveis", href: "/servicios" },
+  { name: "Rutes", href: "/rutas" },
   { name: "Blog", href: "/blog" },
-  { name: "Nosotros", href: "/nosotros" },
+  { name: "Nosaltres", href: "/nosotros" },
+  { name: "Contacte", href: "/contacto" },
 ];
 
 const legalLinks = [
-  { name: "Políticas y términos", href: "#" },
-  { name: "Aviso de privacidad", href: "#" },
-  { name: "Licencias y certificaciones", href: "#" },
+  { name: "Polítiques i termes", href: "#" },
+  { name: "Avís de privacitat", href: "#" },
+  { name: "Llicències i certificacions", href: "#" },
 ];
 
 export function Footer() {
@@ -25,15 +27,15 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="text-sm text-muted-foreground">
-              Transporte rápido, seguro y confiable.
+              Transport ràpid, segur i confiable per a les teves mercaderies.
             </p>
           </div>
           <div>
-            <h3 className="font-semibold mb-4">Navegación</h3>
+            <h3 className="font-semibold mb-4 text-primary font-headline">Navegació</h3>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors font-medium">
                     {link.name}
                   </Link>
                 </li>
@@ -41,11 +43,11 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold mb-4">Legal</h3>
+            <h3 className="font-semibold mb-4 text-primary font-headline">Legal</h3>
             <ul className="space-y-2">
               {legalLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors font-medium">
                     {link.name}
                   </Link>
                 </li>
@@ -53,7 +55,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold mb-4">Síguenos</h3>
+            <h3 className="font-semibold mb-4 text-primary font-headline">Segueix-nos</h3>
             <div className="flex gap-4">
               <Link href="#" aria-label="LinkedIn">
                 <Linkedin className="h-6 w-6 text-muted-foreground hover:text-primary transition-colors" />
@@ -68,8 +70,8 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} transankouri. Todos los derechos reservados.</p>
-          <p>ver. 1.0, data 2 de desembre 2025</p>
+          <p>&copy; {new Date().getFullYear()} TRANSANKOURI. Tots els drets reservats.</p>
+          <p className="mt-1 opacity-50">ver. 1.2, actualitzat desembre 2025</p>
         </div>
       </div>
     </footer>
