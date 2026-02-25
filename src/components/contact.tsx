@@ -33,10 +33,10 @@ export function Contact() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
           <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Contacte</div>
-          <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">
+          <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline text-primary">
             Estem aquí per ajudar-te
           </h2>
-          <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+          <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-medium">
             El nostre equip està llest per resoldre els teus dubtes. Contacta amb nosaltres pel mitjà que prefereixis.
           </p>
         </div>
@@ -57,7 +57,7 @@ export function Contact() {
                       href="mailto:faan832@vidalibarraquer.net" 
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors font-medium"
+                      className="text-muted-foreground hover:text-primary transition-colors font-medium break-all"
                     >
                       faan832@vidalibarraquer.net
                     </a>
@@ -124,7 +124,7 @@ export function Contact() {
                     name="name" 
                     placeholder="Escriu el teu nom" 
                     required 
-                    className="h-12 border-2 focus:border-primary"
+                    className="h-12 border-2 focus:border-primary font-bold"
                   />
                   <ValidationError prefix="Name" field="name" errors={state.errors} className="text-xs text-destructive" />
                 </div>
@@ -137,7 +137,7 @@ export function Contact() {
                     name="email" 
                     placeholder="correu@exemple.com" 
                     required 
-                    className="h-12 border-2 focus:border-primary"
+                    className="h-12 border-2 focus:border-primary font-bold"
                   />
                   <ValidationError prefix="Email" field="email" errors={state.errors} className="text-xs text-destructive" />
                 </div>
@@ -149,7 +149,7 @@ export function Contact() {
                     name="subject" 
                     placeholder="Motiu de la consulta" 
                     required 
-                    className="h-12 border-2 focus:border-primary"
+                    className="h-12 border-2 focus:border-primary font-bold"
                   />
                 </div>
 
@@ -160,7 +160,7 @@ export function Contact() {
                     name="message" 
                     placeholder="Com et podem ajudar?" 
                     required 
-                    className="min-h-[150px] border-2 focus:border-primary"
+                    className="min-h-[150px] border-2 focus:border-primary font-medium"
                   />
                   <ValidationError prefix="Message" field="message" errors={state.errors} className="text-xs text-destructive" />
                 </div>

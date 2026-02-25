@@ -27,7 +27,7 @@ export function Footer() {
             <Link href="/" className="flex items-center">
               <Logo />
             </Link>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground font-medium">
               Transport ràpid, segur i confiable per a les teves mercaderies.
             </p>
             <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
@@ -36,7 +36,7 @@ export function Footer() {
                 href="mailto:faan832@vidalibarraquer.net" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
+                className="hover:text-primary transition-colors break-all"
                >
                  faan832@vidalibarraquer.net
                </a>
@@ -83,7 +83,7 @@ export function Footer() {
         </div>
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} TRANSANKOURI. Tots els drets reservats.</p>
-          <p className="mt-1 opacity-50">ver. 1.2, actualitzat desembre 2025</p>
+          <p className="mt-1 opacity-50 font-bold uppercase tracking-widest text-[10px]">ver. 1.2, actualitzat desembre 2025</p>
         </div>
       </div>
     </footer>

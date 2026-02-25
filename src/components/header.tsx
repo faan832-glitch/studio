@@ -52,7 +52,7 @@ export function Header() {
               key={link.name}
               href={link.href}
               onClick={(e) => handleScroll(e, link.href)}
-              className="transition-colors hover:text-primary font-semibold"
+              className="transition-colors hover:text-primary font-bold"
             >
               {link.name}
             </Link>
@@ -60,7 +60,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-           <Button asChild className="hidden sm:flex font-bold">
+           <Button asChild className="hidden sm:flex font-black shadow-md">
              <Link href="/login" className="flex items-center gap-2">
                <UserCircle className="h-4 w-4" />
                Àrea Clients
@@ -83,17 +83,17 @@ export function Header() {
                     key={link.name}
                     href={link.href}
                     onClick={(e) => handleScroll(e, link.href)}
-                    className="transition-colors hover:text-primary"
+                    className="transition-colors hover:text-primary font-bold"
                   >
                     {link.name}
                   </Link>
                 ))}
                  <Separator className="my-2" />
-                 <Link href="/login" className="transition-colors hover:text-primary flex items-center gap-2">
+                 <Link href="/login" className="transition-colors hover:text-primary flex items-center gap-2 font-black">
                     <UserCircle className="h-5 w-5" />
                     Àrea Clients
                  </Link>
-                <Button asChild className="mt-4">
+                <Button asChild className="mt-4 font-black">
                   <Link href="/cotizar">Cotitzar enviament</Link>
                 </Button>
               </nav>
