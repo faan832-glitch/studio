@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -104,7 +103,7 @@ export function UserProfile() {
                 </div>
                 <h3 className="font-black text-lg text-blue-900">Nova Comanda</h3>
               </div>
-              <p className="text-blue-700/70 text-sm">Sol·licita un nou enviament marítim, aeri o terrestre.</p>
+              <p className="text-blue-700/70 text-sm">Sol·licita un nou enviament marítim o terrestre.</p>
               <div className="mt-4 flex items-center text-xs font-black text-blue-600 uppercase tracking-widest">
                 Crear Reserva <ArrowRight className="ml-2 h-3 w-3" />
               </div>

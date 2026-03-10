@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Loader, Package, Plus, History, MapPin, Ship, Plane, Truck, Warehouse, CheckCircle2, AlertCircle } from "lucide-react";
+import { Loader, Package, Plus, History, MapPin, Ship, Truck, Warehouse, CheckCircle2, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface BookingRequest {
@@ -144,7 +144,6 @@ export default function BookingPage() {
     if (!details) return <Warehouse className="h-5 w-5" />;
     const d = details.toLowerCase();
     if (d.includes("marítim")) return <Ship className="h-5 w-5" />;
-    if (d.includes("aeri")) return <Plane className="h-5 w-5" />;
     if (d.includes("terrestre")) return <Truck className="h-5 w-5" />;
     return <Warehouse className="h-5 w-5" />;
   };
@@ -189,7 +188,6 @@ export default function BookingPage() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="Transport Marítim">Transport Marítim</SelectItem>
-                          <SelectItem value="Transport Aeri">Transport Aeri</SelectItem>
                           <SelectItem value="Transport Terrestre">Transport Terrestre</SelectItem>
                           <SelectItem value="Magatzem">Magatzematge i Logística</SelectItem>
                         </SelectContent>
