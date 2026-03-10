@@ -40,12 +40,10 @@ export default function BookingPage() {
 
   const fetchRequests = useCallback(async (currentUserId: string) => {
     try {
-      // Connectem amb la pestanya específica 'solicituds'
       const response = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=solicituds`);
       if (!response.ok) throw new Error("Error al carregar l'historial.");
       const data: BookingRequest[] = await response.json();
       
-      // Filtrem només les comandes de l'usuari actual
       const userRequests = data.filter(req => 
         String(req.usuari).trim().toLowerCase() === String(currentUserId).trim().toLowerCase()
       );
@@ -69,10 +67,13 @@ export default function BookingPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!service || !origin || !destination || !load) {
+    
+    const isMagatzem = service === "Magatzem";
+    
+    if (!service || (!isMagatzem && (!origin || !destination)) || !load) {
       toast({
         title: "Camps incomplets",
-        description: "Si us plau, emplena tots els camps del formulari.",
+        description: "Si us plau, emplena tots els camps necessaris del formulari.",
         variant: "destructive",
       });
       return;
@@ -82,8 +83,9 @@ export default function BookingPage() {
     const bookingId = `BK-${Math.floor(1000 + Math.random() * 9000)}`;
     const today = new Date().toISOString().split('T')[0];
     
-    // IMPORTANT: Concatenació segons el format esperat
-    const detailString = `Servei: ${service} | Origen: ${origin} | Destí: ${destination} | Càrrega: ${load}`;
+    const finalOrigin = isMagatzem ? "Polígon Riu Clar" : origin;
+    const finalDest = isMagatzem ? "Polígon Riu Clar" : destination;
+    const detailString = `Servei: ${service} | Origen: ${finalOrigin} | Destí: ${finalDest} | Càrrega: ${load}`;
 
     const newBooking = {
       id: bookingId,
@@ -109,13 +111,11 @@ export default function BookingPage() {
         description: `La teva reserva ${bookingId} s'ha registrat correctament.`,
       });
 
-      // Reset form
       setService("");
       setOrigin("");
       setDestination("");
       setLoad("");
       
-      // Refresh list
       if (user) fetchRequests(user);
     } catch (err: any) {
       toast({
@@ -170,7 +170,6 @@ export default function BookingPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
-            {/* Formulari */}
             <div className="lg:col-span-5">
               <Card className="shadow-2xl border-none overflow-hidden sticky top-24">
                 <div className="bg-primary h-2 w-full" />
@@ -197,26 +196,37 @@ export default function BookingPage() {
                       </Select>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Origen</Label>
-                        <Input 
-                          placeholder="Ex: Barcelona" 
-                          className="h-12 border-2 font-bold"
-                          value={origin}
-                          onChange={(e) => setOrigin(e.target.value)}
-                        />
+                    {service && service !== "Magatzem" && (
+                      <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                        <div className="space-y-2">
+                          <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Origen</Label>
+                          <Input 
+                            placeholder="Ex: Barcelona" 
+                            className="h-12 border-2 font-bold"
+                            value={origin}
+                            onChange={(e) => setOrigin(e.target.value)}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Destí</Label>
+                          <Input 
+                            placeholder="Ex: Nova York" 
+                            className="h-12 border-2 font-bold"
+                            value={destination}
+                            onChange={(e) => setDestination(e.target.value)}
+                          />
+                        </div>
                       </div>
-                      <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Destí</Label>
-                        <Input 
-                          placeholder="Ex: Nova York" 
-                          className="h-12 border-2 font-bold"
-                          value={destination}
-                          onChange={(e) => setDestination(e.target.value)}
-                        />
+                    )}
+
+                    {service === "Magatzem" && (
+                      <div className="p-4 bg-blue-50 border-2 border-blue-100 rounded-xl animate-in fade-in slide-in-from-top-2 duration-300">
+                        <p className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-1">Ubicació Fixa</p>
+                        <p className="text-sm font-black text-blue-900 flex items-center gap-2">
+                          <MapPin className="h-4 w-4" /> Polígon Riu Clar (Tarragona)
+                        </p>
                       </div>
-                    </div>
+                    )}
 
                     <div className="space-y-2">
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Detalls de la Càrrega</Label>
@@ -249,7 +259,6 @@ export default function BookingPage() {
               </Card>
             </div>
 
-            {/* Històric */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center justify-between border-b pb-4">
                 <h2 className="text-2xl font-black text-primary flex items-center gap-2">
