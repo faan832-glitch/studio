@@ -134,7 +134,9 @@ export default function BookingPage() {
       case "pendent":
         return <Badge className="bg-amber-100 text-amber-700 border-amber-200 hover:bg-amber-100">Pendent</Badge>;
       case "aprovat":
-        return <Badge className="bg-emerald-100 text-emerald-700 border-emerald-200 hover:bg-emerald-100">Aprovat</Badge>;
+      case "acceptada":
+      case "acceptat":
+        return <Badge className="bg-emerald-100 text-emerald-700 border-emerald-200 hover:bg-emerald-100">{status}</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
