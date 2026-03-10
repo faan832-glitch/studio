@@ -123,11 +123,11 @@ export default function DocumentsPage() {
 
     invoice.items.forEach(item => {
       const preu = parseFloat(item.preu_unitari || "0");
-      const unitats = parseFloat(item.unitats || "0");
       const dte = parseFloat(item.dte || "0");
       const ivaPerc = parseFloat(item.iva || "0");
 
-      const lineTotalNet = (preu * unitats) * (1 - (dte / 100));
+      // Com que són serveis, no usem unitats (multipliquem per 1 implícitament)
+      const lineTotalNet = preu * (1 - (dte / 100));
       const lineIvaQuota = lineTotalNet * (ivaPerc / 100);
 
       baseTotal += lineTotalNet;
@@ -222,8 +222,7 @@ export default function DocumentsPage() {
                     <TableRow>
                       <TableHead className="font-black text-primary uppercase text-[10px] tracking-widest">Albarà</TableHead>
                       <TableHead className="font-black text-primary uppercase text-[10px] tracking-widest">Concepte</TableHead>
-                      <TableHead className="text-right font-black text-primary uppercase text-[10px] tracking-widest">Preu</TableHead>
-                      <TableHead className="text-right font-black text-primary uppercase text-[10px] tracking-widest">Uni.</TableHead>
+                      <TableHead className="text-right font-black text-primary uppercase text-[10px] tracking-widest">Preu Servei</TableHead>
                       <TableHead className="text-right font-black text-primary uppercase text-[10px] tracking-widest">Dte.</TableHead>
                       <TableHead className="text-right font-black text-primary uppercase text-[10px] tracking-widest">Import</TableHead>
                     </TableRow>
@@ -231,16 +230,14 @@ export default function DocumentsPage() {
                   <TableBody>
                     {selectedInvoice.items.map((item, idx) => {
                       const preu = parseFloat(item.preu_unitari || "0");
-                      const unitats = parseFloat(item.unitats || "0");
                       const dte = parseFloat(item.dte || "0");
-                      const importNet = (preu * unitats) * (1 - (dte / 100));
+                      const importNet = preu * (1 - (dte / 100));
                       
                       return (
                         <TableRow key={idx} className="border-b border-slate-100">
                           <TableCell className="font-bold text-slate-500 text-xs">{item.albara}</TableCell>
                           <TableCell className="font-black text-slate-700">{item.concepte}</TableCell>
                           <TableCell className="text-right font-medium">{preu.toFixed(2)}€</TableCell>
-                          <TableCell className="text-right font-medium">{unitats}</TableCell>
                           <TableCell className="text-right font-medium">{dte}%</TableCell>
                           <TableCell className="text-right font-black text-primary">{importNet.toFixed(2)}€</TableCell>
                         </TableRow>
@@ -251,7 +248,7 @@ export default function DocumentsPage() {
               </div>
 
               <div className="flex justify-end mb-16">
-                <div className="w-full max-w-sm space-y-4">
+                <div className="w-full max-sm:max-w-none max-w-sm space-y-4">
                   <div className="bg-slate-50 p-6 rounded-2xl space-y-3">
                     <div className="flex justify-between text-sm font-bold text-slate-500 uppercase tracking-widest">
                       <span>Base Imposable Total</span>
