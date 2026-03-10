@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
@@ -127,6 +126,7 @@ export default function BookingPage() {
   };
 
   const getStatusBadge = (status: string) => {
+    if (!status) return <Badge variant="outline">Pendent</Badge>;
     switch (status.toLowerCase()) {
       case "pendent":
         return <Badge className="bg-amber-100 text-amber-700 border-amber-200 hover:bg-amber-100">Pendent</Badge>;
@@ -138,6 +138,7 @@ export default function BookingPage() {
   };
 
   const getServiceIcon = (details: string) => {
+    if (!details) return <Warehouse className="h-5 w-5" />;
     if (details.includes("Marítim")) return <Ship className="h-5 w-5" />;
     if (details.includes("Aeri")) return <Plane className="h-5 w-5" />;
     if (details.includes("Terrestre")) return <Truck className="h-5 w-5" />;
@@ -283,7 +284,7 @@ export default function BookingPage() {
                             </div>
                             <div className="space-y-1">
                                 <p className="text-sm font-medium text-slate-600 leading-relaxed italic">
-                                  {req.detalls}
+                                  {req.detalls || "Sense detalls especificats"}
                                 </p>
                             </div>
                             <div className="flex items-center gap-4 pt-2">
