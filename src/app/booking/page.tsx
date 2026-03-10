@@ -150,6 +150,12 @@ export default function BookingPage() {
     return <Warehouse className="h-5 w-5" />;
   };
 
+  const formatDetails = (details: string) => {
+    if (!details) return "Sense detalls especificats";
+    // Corregim l'error ortogràfic de forma automàtica per a la visualització
+    return details.replace(/palles/gi, 'pallets');
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Header />
@@ -231,7 +237,7 @@ export default function BookingPage() {
                     <div className="space-y-2">
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Detalls de la Càrrega</Label>
                       <Textarea 
-                        placeholder="Descriu el pes, mides i mercaderia..." 
+                        placeholder="Ex: 5 pallets de material elèctric, 450kg..." 
                         className="min-h-[120px] border-2 font-medium"
                         value={load}
                         onChange={(e) => setLoad(e.target.value)}
@@ -296,7 +302,7 @@ export default function BookingPage() {
                             </div>
                             <div className="space-y-1">
                                 <p className="text-sm font-medium text-slate-600 leading-relaxed italic">
-                                  {req.detalls || "Sense detalls especificats"}
+                                  {formatDetails(req.detalls)}
                                 </p>
                             </div>
                             <div className="flex items-center gap-4 pt-2">
