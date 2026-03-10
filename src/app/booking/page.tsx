@@ -85,7 +85,11 @@ export default function BookingPage() {
     
     const finalOrigin = isMagatzem ? "Polígon Riu Clar" : origin;
     const finalDest = isMagatzem ? "Polígon Riu Clar" : destination;
-    const detailString = `Servei: ${service} | Origen: ${finalOrigin} | Destí: ${finalDest} | Càrrega: ${load}`;
+    
+    // CORRECCIÓ ORTOGRÀFICA AUTOMÀTICA abans d'enviar a l'Excel
+    const loadCorrected = load.replace(/palles/gi, 'pallets');
+    
+    const detailString = `Servei: ${service} | Origen: ${finalOrigin} | Destí: ${finalDest} | Càrrega: ${loadCorrected}`;
 
     const newBooking = {
       id: bookingId,
@@ -108,7 +112,7 @@ export default function BookingPage() {
 
       toast({
         title: "Sol·licitud Enviada",
-        description: `La teva reserva ${bookingId} s'ha registrat correctament.`,
+        description: `La teva reserva ${bookingId} s'ha registrat correctament amb l'ortografia corregida.`,
       });
 
       setService("");
@@ -152,7 +156,7 @@ export default function BookingPage() {
 
   const formatDetails = (details: string) => {
     if (!details) return "Sense detalls especificats";
-    // Corregim l'error ortogràfic de forma automàtica per a la visualització
+    // Corregim l'error ortogràfic de forma automàtica per a la visualització de dades antigues
     return details.replace(/palles/gi, 'pallets');
   };
 
