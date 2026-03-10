@@ -40,12 +40,15 @@ export default function BookingPage() {
 
   const fetchRequests = useCallback(async (currentUserId: string) => {
     try {
-      const response = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=documents`);
+      // Connectem amb la pestanya específica 'solicituds'
+      const response = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=solicituds`);
       if (!response.ok) throw new Error("Error al carregar l'historial.");
       const data: BookingRequest[] = await response.json();
       
       // Filtrem només les comandes de l'usuari actual
-      const userRequests = data.filter(req => req.usuari === currentUserId);
+      const userRequests = data.filter(req => 
+        String(req.usuari).trim().toLowerCase() === String(currentUserId).trim().toLowerCase()
+      );
       setRequests(userRequests.sort((a, b) => b.data.localeCompare(a.data)));
     } catch (err) {
       console.error(err);
@@ -79,7 +82,7 @@ export default function BookingPage() {
     const bookingId = `BK-${Math.floor(1000 + Math.random() * 9000)}`;
     const today = new Date().toISOString().split('T')[0];
     
-    // Concatenació de dades per a la columna 'detalls'
+    // IMPORTANT: Concatenació segons el format esperat
     const detailString = `Servei: ${service} | Origen: ${origin} | Destí: ${destination} | Càrrega: ${load}`;
 
     const newBooking = {
@@ -91,7 +94,7 @@ export default function BookingPage() {
     };
 
     try {
-      const response = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=documents`, {
+      const response = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=solicituds`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -126,8 +129,8 @@ export default function BookingPage() {
   };
 
   const getStatusBadge = (status: string) => {
-    if (!status) return <Badge variant="outline">Pendent</Badge>;
-    switch (status.toLowerCase()) {
+    const s = (status || "Pendent").toLowerCase();
+    switch (s) {
       case "pendent":
         return <Badge className="bg-amber-100 text-amber-700 border-amber-200 hover:bg-amber-100">Pendent</Badge>;
       case "aprovat":
@@ -139,9 +142,10 @@ export default function BookingPage() {
 
   const getServiceIcon = (details: string) => {
     if (!details) return <Warehouse className="h-5 w-5" />;
-    if (details.includes("Marítim")) return <Ship className="h-5 w-5" />;
-    if (details.includes("Aeri")) return <Plane className="h-5 w-5" />;
-    if (details.includes("Terrestre")) return <Truck className="h-5 w-5" />;
+    const d = details.toLowerCase();
+    if (d.includes("marítim")) return <Ship className="h-5 w-5" />;
+    if (d.includes("aeri")) return <Plane className="h-5 w-5" />;
+    if (d.includes("terrestre")) return <Truck className="h-5 w-5" />;
     return <Warehouse className="h-5 w-5" />;
   };
 
@@ -151,23 +155,22 @@ export default function BookingPage() {
       <main className="flex-1 py-12 px-4 md:py-20">
         <div className="container max-w-5xl mx-auto space-y-12">
           
-          {/* Header de la pàgina */}
           <div className="space-y-2 text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
               <Package className="h-6 w-6 text-primary" />
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60">Gestió de Reserves</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60">Gestió de Comandes</span>
             </div>
             <h1 className="text-4xl font-black tracking-tight text-primary sm:text-6xl uppercase italic">
-              Nova <span className="text-blue-600">Comanda</span>
+              Booking <span className="text-blue-600">Online</span>
             </h1>
             <p className="text-slate-500 font-medium text-lg max-w-xl">
-              Sol·licita un nou enviament i gestiona les teves càrregues de forma centralitzada.
+              Sol·licita el teu transport i gestiona les teves càrregues en temps real.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
-            {/* Formulari de Sol·licitud */}
+            {/* Formulari */}
             <div className="lg:col-span-5">
               <Card className="shadow-2xl border-none overflow-hidden sticky top-24">
                 <div className="bg-primary h-2 w-full" />
@@ -175,7 +178,7 @@ export default function BookingPage() {
                   <CardTitle className="text-2xl font-black text-primary flex items-center gap-2">
                     <Plus className="h-5 w-5" /> Nova Sol·licitud
                   </CardTitle>
-                  <CardDescription>Detalla les teves necessitats logístiques</CardDescription>
+                  <CardDescription>Indica els detalls de la teva mercaderia</CardDescription>
                 </CardHeader>
                 <form onSubmit={handleSubmit}>
                   <CardContent className="space-y-5">
@@ -216,9 +219,9 @@ export default function BookingPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Càrrega i Mides</Label>
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Detalls de la Càrrega</Label>
                       <Textarea 
-                        placeholder="Descriu el pes, mides i tipus de mercaderia..." 
+                        placeholder="Descriu el pes, mides i mercaderia..." 
                         className="min-h-[120px] border-2 font-medium"
                         value={load}
                         onChange={(e) => setLoad(e.target.value)}
@@ -246,11 +249,11 @@ export default function BookingPage() {
               </Card>
             </div>
 
-            {/* Històric de Sol·licituds */}
+            {/* Històric */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center justify-between border-b pb-4">
                 <h2 className="text-2xl font-black text-primary flex items-center gap-2">
-                  <History className="h-6 w-6" /> Les meves sol·licituds
+                  <History className="h-6 w-6" /> L'historial de {user}
                 </h2>
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Total: {requests.length}</span>
               </div>
@@ -263,7 +266,7 @@ export default function BookingPage() {
               ) : requests.length === 0 ? (
                 <div className="text-center py-20 bg-white rounded-3xl border-2 border-dashed">
                   <AlertCircle className="h-12 w-12 text-slate-200 mx-auto mb-4" />
-                  <p className="text-slate-500 font-bold">Encara no has realitzat cap sol·licitud.</p>
+                  <p className="text-slate-500 font-bold">No hi ha cap sol·licitud registrada.</p>
                 </div>
               ) : (
                 <div className="grid gap-4">
@@ -275,7 +278,7 @@ export default function BookingPage() {
                             <div className="p-3 bg-white rounded-xl shadow-sm text-primary group-hover:bg-primary group-hover:text-white transition-colors">
                               {getServiceIcon(req.detalls)}
                             </div>
-                            <span className="text-[10px] font-black uppercase tracking-tighter text-slate-400">Ref: {req.id}</span>
+                            <span className="text-[10px] font-black uppercase tracking-tighter text-slate-400">ID: {req.id}</span>
                             <span className="text-xs font-bold text-primary">{req.data}</span>
                           </div>
                           <div className="p-6 flex-1 space-y-4">
@@ -289,7 +292,7 @@ export default function BookingPage() {
                             </div>
                             <div className="flex items-center gap-4 pt-2">
                                 <div className="flex items-center gap-1 text-[10px] font-black uppercase text-primary/40">
-                                   <MapPin className="h-3 w-3" /> Seguiment Actiu
+                                   <MapPin className="h-3 w-3" /> Gestió Activa
                                 </div>
                             </div>
                           </div>
