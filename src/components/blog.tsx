@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,17 +8,17 @@ import { ArrowRight } from "lucide-react";
 const blogPosts = [
   {
     id: "1",
-    title: "Cómo preparar tu mercancía para un transporte seguro",
+    title: "Com preparar la teva mercaderia per a un transport segur",
     imageId: "blog-1",
   },
   {
     id: "2",
-    title: "Las ventajas del rastreo GPS para tu tranquilidad",
+    title: "Els avantatges del rastreig GPS per a la teva tranquil·litat",
     imageId: "blog-2",
   },
   {
     id: "3",
-    title: "Claves y recomendaciones para envíos internacionales exitosos",
+    title: "Claus i recomanacions per a enviaments internacionals d'èxit",
     imageId: "blog-3",
   },
 ];
@@ -27,12 +28,12 @@ export function Blog() {
     <section id="blog" className="w-full py-12 md:py-24 lg:py-32">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
-          <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Blog y Noticias</div>
+          <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Blog i Notícies</div>
           <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">
-            Mantente informado
+            Mantén-te informat
           </h2>
           <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            Consejos, noticias y mejores prácticas del mundo de la logística y el transporte.
+            Consells, notícies i millors pràctiques del món de la logística i el transport.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -58,7 +59,7 @@ export function Blog() {
                 </CardHeader>
                 <CardContent>
                   <Link href={`/blog/${post.id}`} className="font-semibold text-primary inline-flex items-center">
-                    Leer más <ArrowRight className="ml-2 h-4 w-4" />
+                    Llegir més <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </CardContent>
               </Card>

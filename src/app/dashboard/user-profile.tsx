@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -5,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Building, LogOut, User, Package, Clock, ShieldCheck, UserCircle, FileText, ArrowRight, PlusCircle } from "lucide-react";
+import { Building, LogOut, User, Package, ShieldCheck, UserCircle, FileText, ArrowRight, PlusCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 
@@ -38,18 +39,9 @@ export function UserProfile() {
 
   if (isLoading) {
     return (
-      <Card className="mx-auto max-w-4xl shadow-2xl border-none">
-        <CardHeader className="items-center text-center pb-8 border-b">
-          <Skeleton className="h-24 w-24 rounded-full" />
-          <div className="space-y-3 mt-6">
-            <Skeleton className="h-10 w-64" />
-            <Skeleton className="h-6 w-40 mx-auto" />
-          </div>
-        </CardHeader>
-        <CardContent className="p-8 space-y-6">
-          <Skeleton className="h-20 w-full rounded-xl" />
-        </CardContent>
-      </Card>
+      <div className="max-w-4xl mx-auto">
+        <Skeleton className="h-64 w-full rounded-2xl" />
+      </div>
     );
   }
 

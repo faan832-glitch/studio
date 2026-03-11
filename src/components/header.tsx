@@ -12,12 +12,12 @@ import { Separator } from "@/components/ui/separator";
 
 const navLinks = [
   { name: "Inici", href: "/" },
-  { name: "Serveis", href: "/servicios" },
-  { name: "Rutes", href: "/rutas" },
+  { name: "Serveis", href: "/serveis" },
+  { name: "Rutes", href: "/rutes" },
   { name: "Blog", href: "/blog" },
-  { name: "Nosaltres", href: "/nosotros" },
+  { name: "Nosaltres", href: "/nosaltres" },
   { name: "Seguiment", href: "/tracking" },
-  { name: "Contacte", href: "/contacto" },
+  { name: "Contacte", href: "/contacte" },
 ];
 
 export function Header() {
@@ -70,7 +70,7 @@ export function Header() {
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden">
                 <Menu className="h-5 w-5" />
-                <span className="sr-only">Menu</span>
+                <span className="sr-only">Menú</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
@@ -94,7 +94,7 @@ export function Header() {
                     Àrea Clients
                  </Link>
                 <Button asChild className="mt-4 font-black">
-                  <Link href="/cotizar">Cotitzar enviament</Link>
+                  <Link href="/pressupost">Cotitzar enviament</Link>
                 </Button>
               </nav>
             </SheetContent>

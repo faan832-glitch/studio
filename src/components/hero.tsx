@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -44,13 +45,13 @@ export function Hero() {
               size="lg"
               asChild
             >
-              <Link href="/cotizar">
+              <Link href="/pressupost">
                 Sol·licitar enviament
                 <MoveRight className="ml-2" />
               </Link>
             </Button>
             <Button size="lg" variant="secondary" asChild>
-              <Link href="/cotizar#seguimiento" onClick={(e) => handleScroll(e, '#seguimiento')}>
+              <Link href="/tracking">
                 Seguiment del paquet
               </Link>
             </Button>

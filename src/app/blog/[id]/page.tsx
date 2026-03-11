@@ -1,3 +1,4 @@
+
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -6,21 +7,21 @@ import Image from "next/image";
 const blogPosts = [
   {
     id: "1",
-    title: "Cómo preparar tu mercancía para un transporte seguro",
+    title: "Com preparar la teva mercaderia per a un transport segur",
     imageId: "blog-1",
-    content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor. Cras vestibulum bibendum augue. Praesent egestas leo in pede. Praesent blandit odio eu enim. Pellentesque sed dui ut augue blandit sodales. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aliquam nibh. Mauris ac mauris sed pede pellentesque fermentum. Maecenas adipiscing ante non diam.\n\nFusce est. Vivamus a tellus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\n\nAenean nec lorem. In porttitor. Donec laoreet nonummy augue.\n\nSuspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\n\nFusce consequat. Nulla nisl. Nunc nisl. Duis bibendum, felis sed interdum venenatis, turpis enim blandit mi, in porttitor pede justo eu massa. Donec dapibus. Duis at velit eu est congue elementum.",
+    content: "Preparar correctament la mercaderia és vital per evitar danys durant el transport. En aquest article t'expliquem les millors pràctiques d'embalatge i subjecció.\n\nUtilitza materials de qualitat, assegura't que el pes estigui ben distribuït i etiqueta cada paquet de forma clara per facilitar la seva manipulació.\n\nRecorda que un bon embalatge no només protegeix el producte, sinó que també optimitza l'espai i redueix costos.",
   },
   {
     id: "2",
-    title: "Las ventajas del rastreo GPS para tu tranquilidad",
+    title: "Els avantatges del rastreig GPS per a la teva tranquil·litat",
     imageId: "blog-2",
-    content: "Praesent vitae arcu tempor, Caruso lorem, github, ac, scelerisque, lectus. Congue, lorem. Morbi in sem quis dui placerat ornare. Pellentesque odio nisi, euismod in, pharetra a, ultricies in, diam. Sed arcu. Cras consequat.\n\nPraesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, accumsan porttitor, facilisis luctus, metus.\n\nPhasellus ultrices nulla quis nibh. Quisque a lectus. Donec consectetuer ligula vulputate sem tristique cursus. Nam nulla quam, gravida non, commodo a, sodales sit amet, nisi.\n\nPellentesque fermentum dolor. Aliquam quam lectus, facilisis auctor, ultrices ut, elementum vulputate, nunc.\n\nSed adipiscing ornare risus. Morbi est est, blandit sit amet, sagittis vel, euismod vel, velit. Pellentesque egestas sem. Suspendisse commodo ullamcorper magna.\n\nCum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Etiam vel augue. Vestibulum rutrum rutrum neque. Aenean auctor gravida sem.",
+    content: "Saber on es troba el teu enviament en cada moment és un servei indispensable avui dia. La tecnologia GPS ens permet oferir dades en temps real.\n\nGràcies a aquests sistemes, podem preveure retards, optimitzar rutes i oferir una seguretat extra davant de qualsevol incidència.\n\nLa transparència és la clau de la nostra logística, i el rastreig és l'eina que ho fa possible.",
   },
   {
     id: "3",
-    title: "Claves y recomendaciones para envíos internacionales exitosos",
+    title: "Claus i recomanacions per a enviaments internacionals d'èxit",
     imageId: "blog-3",
-    content: "Aliquam erat volutpat. Ut tincidunt, est eget feugiat curriculum, enim augue consequat lorem, ac biben dum est nulla sed enim. Donec Administrador, iaculis quis, molestie voluptatem, conditum sit amet, lectus. Vestibulum cao.\n\nNulla facilidad. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo. Quisque sit amet est et sapien ullamcorper pharetra. Vestibulum erat wisi, condimentum sed, commodo vitae, ornare sit amet, wisi. Aenean fermentum, elit eget tincidunt condimentum, eros ipsum rutrum orci, sagittis tempus lacus enim ac dui. Donec non enim in turpis pulvinar facilisis. Ut felis. Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, accumsan porttitor, facilisis luctus, metus.",
+    content: "L'exportació i importació requereixen una documentació precisa i el coneixement de les normatives de cada país.\n\nDes dels codis aranzelaris fins a les assegurances de transport, t'ajudem a navegar pel complex món del comerç internacional.\n\nUna planificació adequada és el primer pas per connectar el teu negoci amb el món sencer.",
   },
 ];
 

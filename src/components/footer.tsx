@@ -5,11 +5,11 @@ import { Logo } from "./icons";
 
 const quickLinks = [
   { name: "Inici", href: "/" },
-  { name: "Serveis", href: "/servicios" },
-  { name: "Rutes", href: "/rutas" },
+  { name: "Serveis", href: "/serveis" },
+  { name: "Rutes", href: "/rutes" },
   { name: "Blog", href: "/blog" },
-  { name: "Nosaltres", href: "/nosotros" },
-  { name: "Contacte", href: "/contacto" },
+  { name: "Nosaltres", href: "/nosaltres" },
+  { name: "Contacte", href: "/contacte" },
 ];
 
 const legalLinks = [
