@@ -28,9 +28,9 @@ export function LoginForm() {
     setError(null);
 
     try {
-      // Fem servir l'ID d'API correcte i especifiquem la pestanya "usuaris"
       const apiId = "652i6tgub4wya";
-      const url = `https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`;
+      // Afegim un timestamp per evitar el cau del navegador i obtenir sempre els nous usuaris
+      const url = `https://sheetdb.io/api/v1/${apiId}?sheet=usuaris&_=${Date.now()}`;
       
       const response = await fetch(url);
       if (!response.ok) throw new Error("No s'ha pogut connectar amb la base de dades.");
@@ -38,6 +38,7 @@ export function LoginForm() {
       const dades = await response.json();
 
       // Busquem coincidència exacta utilitzant els noms de columna de l'Excel: usuari, password
+      // Fem la comparació insensible a majúscules per facilitar l'entrada amb emails
       const usuariTrobat = dades.find(
         (fila: any) => 
           String(fila.usuari).trim().toLowerCase() === String(usuariInput).trim().toLowerCase() && 
@@ -45,13 +46,13 @@ export function LoginForm() {
       );
 
       if (usuariTrobat) {
-        // Guardem totes les dades rellevants al localStorage tal com s'ha demanat
         localStorage.setItem("usuari", usuariTrobat.usuari);
         localStorage.setItem("nom", usuariTrobat.nom);
         localStorage.setItem("empresa", usuariTrobat.empresa);
         localStorage.setItem("rol", usuariTrobat.rol);
         
         router.push("/dashboard");
+        router.refresh(); // Refresquem per actualitzar la capçalera
       } else {
         setError("Dades incorrectes. Verifica l'usuari i la contrasenya.");
       }
@@ -72,10 +73,10 @@ export function LoginForm() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="usuari" className="font-bold uppercase text-[10px] tracking-widest text-slate-400">Usuari</Label>
+              <Label htmlFor="usuari" className="font-bold uppercase text-[10px] tracking-widest text-slate-400">Usuari o Email</Label>
               <Input
                 id="usuari"
-                placeholder="Ex: Àngel"
+                placeholder="Ex: valentina@vidaltrans.cat"
                 value={usuariInput}
                 onChange={(e) => setUsuariInput(e.target.value)}
                 required
@@ -87,7 +88,7 @@ export function LoginForm() {
               <Input
                 id="password"
                 type="password"
-                placeholder="Introduir password"
+                placeholder="Introduir contrasenya"
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 required

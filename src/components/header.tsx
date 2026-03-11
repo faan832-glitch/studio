@@ -4,9 +4,9 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, UserCircle } from "lucide-react";
-import React from "react";
-import { usePathname } from 'next/navigation';
+import { Menu, UserCircle, LogOut } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { usePathname, useRouter } from 'next/navigation';
 import { Logo } from "./icons";
 import { Separator } from "@/components/ui/separator";
 
@@ -22,6 +22,20 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [usuari, setUsuari] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Verifiquem si hi ha un usuari loguejat per mostrar-ho a la capçalera
+    const savedUsuari = localStorage.getItem("usuari");
+    setUsuari(savedUsuari);
+  }, [pathname]); // Es dispara quan canviem de pàgina
+
+  const handleLogout = () => {
+    localStorage.clear();
+    setUsuari(null);
+    router.push("/");
+  };
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
     if (href.startsWith("/#")) {
@@ -41,7 +55,7 @@ export function Header() {
 
   return (
     <header id="inicio" className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
-      <div className="container flex h-16 max-w-7xl items-center justify-between">
+      <div className="container flex h-16 max-w-7xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
           <Logo />
         </Link>
@@ -60,12 +74,25 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-           <Button asChild className="hidden sm:flex font-black shadow-md">
-             <Link href="/login" className="flex items-center gap-2">
-               <UserCircle className="h-4 w-4" />
-               Àrea Clients
-             </Link>
-           </Button>
+          {usuari ? (
+            <div className="hidden sm:flex items-center gap-3">
+              <Link href="/dashboard" className="flex items-center gap-2 text-sm font-black text-primary hover:text-blue-600 transition-colors">
+                <UserCircle className="h-5 w-5" />
+                <span>Hola, {usuari.split('@')[0]}</span>
+              </Link>
+              <Button variant="ghost" size="icon" onClick={handleLogout} title="Sortir">
+                <LogOut className="h-4 w-4" />
+              </Button>
+            </div>
+          ) : (
+            <Button asChild className="hidden sm:flex font-black shadow-md">
+              <Link href="/login" className="flex items-center gap-2">
+                <UserCircle className="h-4 w-4" />
+                Àrea Clients
+              </Link>
+            </Button>
+          )}
+
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden">
@@ -89,10 +116,22 @@ export function Header() {
                   </Link>
                 ))}
                  <Separator className="my-2" />
-                 <Link href="/login" className="transition-colors hover:text-primary flex items-center gap-2 font-black">
-                    <UserCircle className="h-5 w-5" />
-                    Àrea Clients
-                 </Link>
+                 {usuari ? (
+                   <>
+                     <Link href="/dashboard" className="transition-colors hover:text-primary flex items-center gap-2 font-black">
+                        <UserCircle className="h-5 w-5" />
+                        El meu Panell
+                     </Link>
+                     <Button variant="destructive" onClick={handleLogout} className="font-black">
+                       <LogOut className="mr-2 h-4 w-4" /> Tancar Sessió
+                     </Button>
+                   </>
+                 ) : (
+                   <Link href="/login" className="transition-colors hover:text-primary flex items-center gap-2 font-black">
+                      <UserCircle className="h-5 w-5" />
+                      Àrea Clients
+                   </Link>
+                 )}
                 <Button asChild className="mt-4 font-black">
                   <Link href="/pressupost">Cotitzar enviament</Link>
                 </Button>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -64,28 +65,31 @@ export default function DocumentsPage() {
       try {
         const apiId = "652i6tgub4wya";
         
-        // 1. Fetch Users Metadata per al creuament relacional
-        const usersResponse = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=usuaris`);
+        // 1. Fetch Users Metadata
+        const usersResponse = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=usuaris&_=${Date.now()}`);
         if (!usersResponse.ok) throw new Error("No s'han pogut carregar les dades d'usuaris.");
         const usersData: UserFiscalData[] = await usersResponse.json();
         const usersMap = usersData.reduce((acc, user) => {
-          acc[user.usuari] = user;
+          // Normalitzem la clau per a la cerca
+          acc[String(user.usuari).trim().toLowerCase()] = user;
           return acc;
         }, {} as Record<string, UserFiscalData>);
         setUserMetadata(usersMap);
 
-        // 2. Fetch Document Lines de la pestanya documents
-        const docsResponse = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=documents`);
+        // 2. Fetch Document Lines
+        const docsResponse = await fetch(`https://sheetdb.io/api/v1/${apiId}?sheet=documents&_=${Date.now()}`);
         if (!docsResponse.ok) throw new Error("No s'han pogut carregar els documents.");
         const docsData: DocumentLine[] = await docsResponse.json();
 
-        // 3. Filtratge segons ROL
+        // 3. Filtratge segons ROL i usuari (insensible a majúscules)
         const role = savedRol?.toLowerCase() || "client";
         const isAdmin = ["admin", "administrador", "treballador"].includes(role);
         
         const filteredDocs = isAdmin 
           ? docsData 
-          : docsData.filter(doc => doc.usuari === savedUsuari);
+          : docsData.filter(doc => 
+              String(doc.usuari).trim().toLowerCase() === String(savedUsuari).trim().toLowerCase()
+            );
 
         // 4. Agrupació per num_factura
         const grouped = filteredDocs.reduce((acc, line) => {
@@ -124,19 +128,19 @@ export default function DocumentsPage() {
     invoice.items.forEach(item => {
       const preu = parseFloat(item.preu_unitari || "0");
       const dte = parseFloat(item.dte || "0");
-      const ivaPerc = parseFloat(item.iva || "0");
+      const ivaPerc = parseFloat(item.iva?.replace('%', '') || "0");
 
-      // Com que són serveis, no usem unitats (multipliquem per 1 implícitament)
       const lineTotalNet = preu * (1 - (dte / 100));
       const lineIvaQuota = lineTotalNet * (ivaPerc / 100);
 
       baseTotal += lineTotalNet;
 
-      if (!ivaBreakdown[item.iva]) {
-        ivaBreakdown[item.iva] = { base: 0, quota: 0 };
+      const ivaKey = item.iva?.includes('%') ? item.iva.replace('%', '') : item.iva;
+      if (!ivaBreakdown[ivaKey]) {
+        ivaBreakdown[ivaKey] = { base: 0, quota: 0 };
       }
-      ivaBreakdown[item.iva].base += lineTotalNet;
-      ivaBreakdown[item.iva].quota += lineIvaQuota;
+      ivaBreakdown[ivaKey].base += lineTotalNet;
+      ivaBreakdown[ivaKey].quota += lineIvaQuota;
     });
 
     const totalFinal = baseTotal + Object.values(ivaBreakdown).reduce((a, b) => a + b.quota, 0);
@@ -161,7 +165,7 @@ export default function DocumentsPage() {
 
   if (selectedInvoice) {
     const { baseTotal, ivaBreakdown, totalFinal } = calculateInvoiceTotals(selectedInvoice);
-    const clientData = userMetadata[selectedInvoice.usuari];
+    const clientData = userMetadata[String(selectedInvoice.usuari).trim().toLowerCase()];
 
     return (
       <div className="flex min-h-screen flex-col bg-slate-100">
@@ -357,7 +361,7 @@ export default function DocumentsPage() {
                       <div className="space-y-4">
                         <div className="flex justify-between items-center text-sm">
                           <span className="text-slate-400 uppercase tracking-widest text-[10px] font-black">Empresa</span>
-                          <span className="text-primary font-bold truncate max-w-[150px]">{userMetadata[invoice.usuari]?.empresa || invoice.usuari}</span>
+                          <span className="text-primary font-bold truncate max-w-[150px]">{userMetadata[String(invoice.usuari).trim().toLowerCase()]?.empresa || invoice.usuari}</span>
                         </div>
                         <div className="flex justify-between items-center">
                           <span className="text-slate-400 uppercase tracking-widest text-[10px] font-black">Total Import</span>
