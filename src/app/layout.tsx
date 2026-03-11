@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'transankouri',
-  description: 'Transporte rápido, seguro y confiable. Soluciones de logística para empresas y particulares en todo el país.',
+  title: 'TRANSANKOURI | Logística i Transport Professional',
+  description: 'Transport ràpid, segur i confiable. Solucions de logística per a empreses i particulars a tot el país.',
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="!scroll-smooth">
+    <html lang="ca" className="!scroll-smooth">
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

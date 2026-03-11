@@ -8,32 +8,32 @@ import { Globe, Anchor, Truck, Building2, PackageCheck } from "lucide-react";
 const servicesData = [
   {
     icon: <Globe className="w-8 h-8 text-primary" />,
-    title: "Transporte nacional",
-    description: "Envíos terrestres puerta a puerta en todo el territorio nacional.",
+    title: "Transport nacional",
+    description: "Enviaments terrestres porta a porta a tot el territori nacional.",
     imageId: "service-national",
   },
   {
     icon: <Anchor className="w-8 h-8 text-primary" />,
-    title: "Transporte internacional",
-    description: "Soluciones de importación y exportación para conectar tu negocio con el mundo.",
+    title: "Transport internacional",
+    description: "Solucions d'importació i exportació per connectar el teu negoci amb el món.",
     imageId: "service-international",
   },
   {
     icon: <Truck className="w-8 h-8 text-primary" />,
-    title: "Carga pesada",
-    description: "Transporte especializado para maquinaria, materiales de construcción y más.",
+    title: "Càrrega pesant",
+    description: "Transport especialitzat per a maquinària, materials de construcció i més.",
     imageId: "service-heavy-load",
   },
   {
     icon: <PackageCheck className="w-8 h-8 text-primary" />,
-    title: "Paquetería urgente",
-    description: "Entregas rápidas y seguras en 24-48 horas para tus envíos más importantes.",
+    title: "Paqueteria urgent",
+    description: "Entregues ràpides i segures en 24-48 hores per als teus enviaments més importants.",
     imageId: "service-express",
   },
   {
     icon: <Building2 className="w-8 h-8 text-primary" />,
     title: "Logística empresarial",
-    description: "Soluciones de logística y almacenamiento dedicadas y a la medida de tu empresa.",
+    description: "Solucions de logística i emmagatzematge dedicades i a la mida de la teva empresa.",
     imageId: "service-logistics",
   },
 ];
@@ -43,12 +43,12 @@ export function Services() {
     <section id="servicios" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
-          <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Nuestros Servicios</div>
+          <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Els nostres serveis</div>
           <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">
-            Soluciones a tu medida
+            Solucions a la teva mida
           </h2>
           <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            Ofrecemos una amplia gama de servicios de transporte y logística para satisfacer las necesidades de tu negocio o personales.
+            Oferim una àmplia gamma de serveis de transport i logística per satisfer les necessitats del teu negoci o personals.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -78,7 +78,7 @@ export function Services() {
                 </CardHeader>
                 <CardContent>
                   <Button variant="outline" asChild>
-                    <Link href="/servicios">Más info</Link>
+                    <Link href="/servicios">Més info</Link>
                   </Button>
                 </CardContent>
               </Card>

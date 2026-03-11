@@ -23,11 +23,11 @@ function SubmitButton() {
     <Button type="submit" disabled={pending} className="w-full" size="lg">
       {pending ? (
         <>
-          <Loader className="mr-2 h-4 w-4 animate-spin" /> Optimizando...
+          <Loader className="mr-2 h-4 w-4 animate-spin" /> Optimitzant...
         </>
       ) : (
         <>
-          <Bot className="mr-2 h-4 w-4" /> Generar Ruta Optimizada
+          <Bot className="mr-2 h-4 w-4" /> Generar ruta optimitzada
         </>
       )}
     </Button>
@@ -41,7 +41,7 @@ export function RouteOptimizerForm() {
   useEffect(() => {
     if (state.message) {
       toast({
-        title: state.error ? "Error" : "Éxito",
+        title: state.error ? "Error" : "Èxit",
         description: state.message,
         variant: state.error ? "destructive" : "default",
       });
@@ -53,28 +53,28 @@ export function RouteOptimizerForm() {
       <Card className="shadow-lg">
         <form action={formAction}>
           <CardHeader>
-            <CardTitle>Parámetros de la Ruta</CardTitle>
+            <CardTitle>Paràmetres de la ruta</CardTitle>
             <CardDescription>
-              Introduce los detalles para que la IA calcule la mejor ruta.
+              Introdueix els detalls perquè la IA calculi la millor ruta.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="origin">Origen</Label>
-                <Input id="origin" name="origin" placeholder="Ej: Almacén Central, Madrid" />
+                <Input id="origin" name="origin" placeholder="Ex: Magatzem Central, Barcelona" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="destination">Destino</Label>
-                <Input id="destination" name="destination" placeholder="Ej: Cliente Final, Barcelona" />
+                <Label htmlFor="destination">Destí</Label>
+                <Input id="destination" name="destination" placeholder="Ex: Client Final, Madrid" />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="trafficConditions">Condiciones del tráfico</Label>
+              <Label htmlFor="trafficConditions">Condicions del trànsit</Label>
               <Textarea
                 id="trafficConditions"
                 name="trafficConditions"
-                placeholder="Ej: Tráfico denso en A-2, obras en AP-7"
+                placeholder="Ex: Trànsit dens a la AP-7, obres a la A-2"
               />
             </div>
             <div className="space-y-2">
@@ -82,15 +82,15 @@ export function RouteOptimizerForm() {
               <Input
                 id="weather"
                 name="weather"
-                placeholder="Ej: Lluvia ligera, viento moderado"
+                placeholder="Ex: Pluja lleugera, vent moderat"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="deliverySchedule">Horario de entrega</Label>
+              <Label htmlFor="deliverySchedule">Horari de lliurament</Label>
               <Input
                 id="deliverySchedule"
                 name="deliverySchedule"
-                placeholder="Ej: Entrega antes de las 16:00"
+                placeholder="Ex: Lliurament abans de les 16:00"
               />
             </div>
           </CardContent>
@@ -105,25 +105,25 @@ export function RouteOptimizerForm() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Route className="text-primary" />
-              Resultado de la Optimización
+              Resultat de l'optimització
             </CardTitle>
             <CardDescription>
-              Esta es la ruta recomendada por nuestra IA para máxima eficiencia.
+              Aquesta és la ruta recomanada per la nostra IA per a la màxima eficiència.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <h3 className="font-semibold">Ruta Optimizada</h3>
+              <h3 className="font-semibold">Ruta optimitzada</h3>
               <p className="text-muted-foreground">{state.data.optimizedRoute}</p>
             </div>
             <div>
-              <h3 className="font-semibold">Tiempo Estimado de Viaje</h3>
+              <h3 className="font-semibold">Temps estimat de viatge</h3>
               <p className="text-muted-foreground">{state.data.estimatedTravelTime}</p>
             </div>
             <div>
               <h3 className="font-semibold flex items-center gap-2">
-                <CheckCircle className="text-green-500"/>
-                Recomendaciones Adicionales
+                <CheckCircle className="text-emerald-500"/>
+                Recomanacions addicionals
               </h3>
               <p className="text-muted-foreground">{state.data.recommendations}</p>
             </div>

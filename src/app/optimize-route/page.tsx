@@ -9,12 +9,12 @@ export default function OptimizeRoutePage() {
         <div className="container">
           <div className="mx-auto max-w-4xl">
             <div className="space-y-4 text-center mb-12">
-              <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Herramienta de IA</div>
+              <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Eina d'IA</div>
               <h1 className="text-4xl font-bold tracking-tighter sm:text-6xl font-headline">
-                Optimizador de Rutas de Envío
+                Optimitzador de rutes d'enviament
               </h1>
               <p className="text-muted-foreground md:text-xl">
-                Utiliza la inteligencia artificial para encontrar la ruta más eficiente basada en datos en tiempo real.
+                Utilitza la intel·ligència artificial per trobar la ruta més eficient basada en dades en temps real.
               </p>
             </div>
             <RouteOptimizerForm />

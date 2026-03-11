@@ -16,7 +16,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { es } from "date-fns/locale";
+import { ca } from "date-fns/locale";
 import { useToast } from "@/hooks/use-toast";
 import { QuoteFormValues, QuoteSchema } from "@/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -44,13 +44,12 @@ export function QuoteForm() {
   React.useEffect(() => {
     if (state.succeeded) {
       toast({
-        title: "Solicitud de presupuesto enviada",
-        description: "Gracias por tu interés. Nos pondremos en contacto contigo pronto.",
+        title: "Sol·licitud de pressupost enviada",
+        description: "Gràcies pel teu interès. Ens posarem en contacte amb tu aviat.",
       });
       form.reset();
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.succeeded]);
+  }, [state.succeeded, form, toast]);
 
 
   return (
@@ -58,9 +57,9 @@ export function QuoteForm() {
       <div className="container px-4 md:px-6">
         <div className="mx-auto max-w-4xl">
           <div className="space-y-4 text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Solicita tu presupuesto</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Sol·licita el teu pressupost</h2>
             <p className="text-muted-foreground md:text-xl">
-              Completa el formulario y recibe una cotización personalizada para tu envío.
+              Emplena el formulari i rep una cotització personalitzada per al teu enviament.
             </p>
           </div>
           <div className="bg-background p-8 rounded-lg shadow-lg">
@@ -72,9 +71,9 @@ export function QuoteForm() {
                     name="merchandiseType"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Tipo de mercancía</FormLabel>
+                        <FormLabel>Tipus de mercaderia</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ej: Electrónicos" {...field} />
+                          <Input placeholder="Ex: Electrònica" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -85,9 +84,9 @@ export function QuoteForm() {
                     name="weight"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Peso (kg)</FormLabel>
+                        <FormLabel>Pes (kg)</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ej: 150" {...field} />
+                          <Input placeholder="Ex: 150" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -98,9 +97,9 @@ export function QuoteForm() {
                     name="volume"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Volumen (m³)</FormLabel>
+                        <FormLabel>Volum (m³)</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ej: 1.5" {...field} />
+                          <Input placeholder="Ex: 1.5" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -113,9 +112,9 @@ export function QuoteForm() {
                     name="origin"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Ciudad origen</FormLabel>
+                        <FormLabel>Ciutat origen</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ej: Madrid" {...field} />
+                          <Input placeholder="Ex: Barcelona" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -126,9 +125,9 @@ export function QuoteForm() {
                     name="destination"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Ciudad destino</FormLabel>
+                        <FormLabel>Ciutat destí</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ej: Barcelona" {...field} />
+                          <Input placeholder="Ex: Madrid" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -139,7 +138,7 @@ export function QuoteForm() {
                     name="date"
                     render={({ field }) => (
                       <FormItem className="flex flex-col">
-                        <FormLabel>Fecha estimada de recogida</FormLabel>
+                        <FormLabel>Data estimada de recollida</FormLabel>
                         <Popover>
                           <PopoverTrigger asChild>
                             <FormControl>
@@ -151,9 +150,9 @@ export function QuoteForm() {
                                 )}
                               >
                                 {field.value ? (
-                                  format(field.value, "PPP", { locale: es })
+                                  format(field.value, "PPP", { locale: ca })
                                 ) : (
-                                  <span>Elige una fecha</span>
+                                  <span>Tria una data</span>
                                 )}
                                 <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                               </Button>
@@ -180,9 +179,9 @@ export function QuoteForm() {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Nombre de contacto</FormLabel>
+                        <FormLabel>Nom de contacte</FormLabel>
                         <FormControl>
-                          <Input placeholder="Tu nombre completo" {...field} />
+                          <Input placeholder="El teu nom complet" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -193,9 +192,9 @@ export function QuoteForm() {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email</FormLabel>
+                        <FormLabel>Correu electrònic</FormLabel>
                         <FormControl>
-                          <Input placeholder="tu@email.com" {...field} />
+                          <Input placeholder="correu@exemple.com" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -206,7 +205,7 @@ export function QuoteForm() {
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Teléfono (Opcional)</FormLabel>
+                        <FormLabel>Telèfon (Opcional)</FormLabel>
                         <FormControl>
                           <Input placeholder="+34 123 456 789" {...field} />
                         </FormControl>
@@ -216,7 +215,7 @@ export function QuoteForm() {
                   />
                 </div>
                 <div className="text-center">
-                    <Button type="submit" size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={state.submitting}>Solicitar presupuesto</Button>
+                    <Button type="submit" size="lg" className="bg-primary text-white hover:bg-primary/90" disabled={state.submitting}>Sol·licitar pressupost</Button>
                 </div>
               </form>
             </Form>

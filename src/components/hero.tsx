@@ -34,10 +34,10 @@ export function Hero() {
       <div className="container px-4 md:px-6 z-10 animate-fade-in-up">
         <div className="max-w-4xl mx-auto space-y-4">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl font-headline">
-            Transporte rápido, seguro y confiable
+            Transport ràpid, segur i confiable
           </h1>
           <p className="max-w-2xl mx-auto text-lg md:text-xl text-neutral-200">
-            Soluciones de logística para empresas y particulares en todo el país.
+            Solucions de logística per a empreses i particulars a tot el país.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Button
@@ -45,13 +45,13 @@ export function Hero() {
               asChild
             >
               <Link href="/cotizar">
-                Solicitar envío
+                Sol·licitar enviament
                 <MoveRight className="ml-2" />
               </Link>
             </Button>
             <Button size="lg" variant="secondary" asChild>
               <Link href="/cotizar#seguimiento" onClick={(e) => handleScroll(e, '#seguimiento')}>
-                Seguimiento del paquete
+                Seguiment del paquet
               </Link>
             </Button>
           </div>

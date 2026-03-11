@@ -1,16 +1,16 @@
 import { z } from "zod";
 
 export const QuoteSchema = z.object({
-  merchandiseType: z.string().min(1, "El tipo de mercancía es requerido"),
-  weight: z.string().min(1, "El peso es requerido"),
-  volume: z.string().min(1, "El volumen es requerido"),
-  origin: z.string().min(1, "La ciudad de origen es requerida"),
-  destination: z.string().min(1, "La ciudad de destino es requerida"),
+  merchandiseType: z.string().min(1, "El tipus de mercaderia és requerit"),
+  weight: z.string().min(1, "El pes és requerit"),
+  volume: z.string().min(1, "El volum és requerit"),
+  origin: z.string().min(1, "La ciutat d'origen és requerida"),
+  destination: z.string().min(1, "La ciutat de destí és requerida"),
   date: z.date({
-    required_error: "La fecha es requerida.",
+    required_error: "La data és requerida.",
   }),
-  name: z.string().min(1, "El nombre es requerido"),
-  email: z.string().email("Email inválido"),
+  name: z.string().min(1, "El nom és requerit"),
+  email: z.string().email("Correu electrònic invàlid"),
   phone: z.string().optional(),
 });
 

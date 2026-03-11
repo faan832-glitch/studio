@@ -5,12 +5,12 @@ import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 const businessFeatures = [
-  { name: "Tarifas especiales por volumen" },
-  { name: "Contratos mensuales y anuales" },
-  { name: "Transporte dedicado y personalizado" },
-  { name: "Portal privado para gestión de clientes" },
-  { name: "Facturación automática y reportes" },
-  { name: "Soporte prioritario y gestor de cuenta" },
+  { name: "Tarifes especials per volum" },
+  { name: "Contractes mensuals i anuals" },
+  { name: "Transport dedicat i personalitzat" },
+  { name: "Portal privat per a gestió de clients" },
+  { name: "Facturació automàtica i informes" },
+  { name: "Suport prioritari i gestor de compte" },
 ];
 
 export function ForBusiness() {
@@ -28,12 +28,12 @@ export function ForBusiness() {
       <div className="container px-4 md:px-6">
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="space-y-4">
-            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Soluciones para Empresas</div>
+            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Solucions per a empreses</div>
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
-              Tu socio logístico de confianza
+              El teu soci logístic de confiança
             </h2>
             <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
-              Ofrecemos soluciones logísticas integrales diseñadas para optimizar la cadena de suministro de tu empresa, reducir costos y mejorar la eficiencia.
+              Oferim solucions logístiques integrals dissenyades per optimitzar la cadena de subministrament de la teva empresa, reduir costos i millorar l'eficiència.
             </p>
             <ul className="grid gap-4 py-4">
               {businessFeatures.map((feature) => (
@@ -43,19 +43,19 @@ export function ForBusiness() {
                 </li>
               ))}
             </ul>
-             <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
-                <Link href="#contacto" onClick={(e) => handleScroll(e, '#contacto')}>Contactar a un asesor</Link>
+             <Button size="lg" className="bg-primary text-white hover:bg-primary/90" asChild>
+                <Link href="#contacto" onClick={(e) => handleScroll(e, '#contacto')}>Contactar amb un assessor</Link>
              </Button>
           </div>
           <div className="flex items-center justify-center">
             <div className="w-full max-w-md p-8 bg-background rounded-lg shadow-lg">
-                <h3 className="text-2xl font-bold text-center mb-6">Conviértete en Socio</h3>
+                <h3 className="text-2xl font-bold text-center mb-6">Fes-te soci</h3>
                 <p className="text-center text-muted-foreground mb-6">
-                Descubre cómo nuestras soluciones pueden impulsar tu negocio. Contáctanos para una consulta gratuita.
+                Descobreix com les nostres solucions poden impulsar el teu negoci. Contacta'ns per a una consulta gratuïta.
                 </p>
                 <div className="text-center">
-                     <p className="text-4xl font-extrabold text-primary">15% OFF</p>
-                     <p className="text-muted-foreground mt-2">En tu primer mes de contrato de transporte dedicado.</p>
+                     <p className="text-4xl font-extrabold text-primary">15% DTE</p>
+                     <p className="text-muted-foreground mt-2">En el teu primer mes de contracte de transport dedicat.</p>
                 </div>
             </div>
           </div>

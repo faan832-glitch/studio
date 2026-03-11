@@ -1,4 +1,3 @@
-
 import { Frown } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -14,13 +13,13 @@ export default function NotFound() {
           <Frown className="h-32 w-32 text-primary" />
           <h1 className="text-9xl font-extrabold tracking-tighter text-primary font-headline">404</h1>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">
-            Página no encontrada
+            Pàgina no trobada
           </h2>
           <p className="text-muted-foreground md:text-lg">
-            Lo sentimos, no pudimos encontrar la página que estás buscando. Puede que haya sido movida o eliminada.
+            Ho sentim, no hem pogut trobar la pàgina que estàs buscant. Pot ser que hagi estat moguda o eliminada.
           </p>
-          <Button asChild size="lg" className="mt-4 bg-accent hover:bg-accent/90 text-accent-foreground">
-            <Link href="/">Volver al Inicio</Link>
+          <Button asChild size="lg" className="mt-4 bg-primary hover:bg-primary/90 text-white">
+            <Link href="/">Tornar a l'inici</Link>
           </Button>
         </div>
       </main>
