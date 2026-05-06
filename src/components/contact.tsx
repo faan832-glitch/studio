@@ -1,9 +1,8 @@
-
 "use client";
 
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Phone, Mail, MapPin, Clock, Send, Loader } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, Loader, AlertCircle, FileWarning } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "@/components/ui/button";
@@ -33,8 +32,8 @@ export function Contact() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
           <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Contacte</div>
-          <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline text-primary">
-            Estem aquí per ajudar-te
+          <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline text-primary uppercase italic">
+            Estem aquí per <span className="text-blue-600">ajudar-te</span>
           </h2>
           <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-medium">
             El nostre equip està llest per resoldre els teus dubtes. Contacta amb nosaltres pel mitjà que prefereixis.
@@ -42,7 +41,7 @@ export function Contact() {
         </div>
         <div className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-8">
-            <Card className="shadow-xl border-t-4 border-primary">
+            <Card className="shadow-xl border-t-4 border-primary bg-white">
               <CardHeader>
                 <CardTitle className="text-2xl font-black text-primary">Informació de Contacte</CardTitle>
               </CardHeader>
@@ -92,6 +91,35 @@ export function Contact() {
                     <h3 className="font-bold text-lg">Horaris d'Atenció</h3>
                     <p className="text-muted-foreground font-medium">Dilluns a Divendres: 9:00 - 18:00</p>
                     <p className="text-muted-foreground font-medium">Dissabtes: 9:00 - 13:00</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-xl border-t-4 border-amber-500 bg-amber-50/30">
+              <CardHeader>
+                <CardTitle className="text-xl font-black text-amber-700 flex items-center gap-2">
+                  <AlertCircle className="h-6 w-6" /> Reclamacions i Queixes
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-amber-900/70 font-medium leading-relaxed">
+                  A TRANSANKOURI la teva satisfacció és el més important. Si has tingut qualsevol incidència amb el nostre servei, disposes dels següents canals:
+                </p>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-amber-100">
+                    <FileWarning className="h-5 w-5 text-amber-600" />
+                    <div>
+                      <p className="text-xs font-black uppercase text-amber-800 tracking-widest">Fulls Oficials</p>
+                      <p className="text-xs font-medium text-amber-700">Disposem de fulls oficials de queixa i reclamació a la nostra seu.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-amber-100">
+                    <Mail className="h-5 w-5 text-amber-600" />
+                    <div>
+                      <p className="text-xs font-black uppercase text-amber-800 tracking-widest">Canal Prioritari</p>
+                      <p className="text-xs font-medium text-amber-700">Envia un correu a <span className="font-bold">incidencies@transankouri.cat</span> per a una gestió ràpida.</p>
+                    </div>
                   </div>
                 </div>
               </CardContent>
@@ -147,7 +175,7 @@ export function Contact() {
                   <Input 
                     id="subject" 
                     name="subject" 
-                    placeholder="Motiu de la consulta" 
+                    placeholder="Motiu de la consulta o reclamació" 
                     required 
                     className="h-12 border-2 focus:border-primary font-bold"
                   />
@@ -158,7 +186,7 @@ export function Contact() {
                   <Textarea 
                     id="message" 
                     name="message" 
-                    placeholder="Com et podem ajudar?" 
+                    placeholder="Com et podem ajudar o quina és la teva reclamació?" 
                     required 
                     className="min-h-[150px] border-2 focus:border-primary font-medium"
                   />
